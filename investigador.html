@@ -1,3 +1,264 @@
+
+Gemini
+Nova conversa
+Biblioteca
+Imagens
+Programado
+Estudantes
+
+Mais
+Novo notebook
+cthulhu
+Cérebro da Facu - Unifecaf
+Planejamento da Campanha O Segredo de Celubanco
+Planejando One-Shot de RPG Detetivesco
+FACULDADE TUDO
+Organização do Cenário de Celubanco
+Nomes dos Conectores USB Explicados
+Modificação de Imagem com Inserção Pessoal
+Reparo El Pylon
+Hospedagem Minecraft Modpacks
+Defeito na RX 580
+Vingadores no Disney+
+RPG Celubanco Arcos
+Criação de Jogos com IA prim
+Buscando Novas Animações
+Cabelo Cacheado Curto
+Reforma Segura de Bike Antiga
+Cartilha HIV Jovens
+Cartilha HIV Jovens
+Solução para Internet
+Treino Semanal para Retorno à Academia
+Objeto Invisível
+Previsão Salarial e 13º Salário
+Ativar Modo Escuro
+Ativar Modo Escuro
+Torta para o Natal
+Erro TikTok Lite
+Clima em Taboão
+Avaliação VW Polo
+Sistema de Plantio e Regiões 4
+Agendar Evento
+Agendar Rolê com Vítor
+Controles 8BitDo e GameSir
+Conversa com o Gemini
+Mano, eu já tô no PC. Já tô em casa, já tô no PC, entendeu? Então já esquece o celular, não tô mais fazendo nada pelo celular.
+
+No PC, renomear os arquivos direto no GitHub ou subir os novos com nomes limpos (penumbra.html e investigador.html) na pasta do repositório Foxy727262/fichas-celubanco é bem mais rápido e direto.
+
+1
+Abrir o repositório no GitHub
+No navegador do PC
+Acesse [github.com/Foxy727262/fichas-celubanco](https://github.com/Foxy727262/fichas-celubanco) na aba Code onde os dois arquivos HTML já foram enviados.
+Verification: A lista de arquivos do repositório aparece na tela com os nomes atuais (Ficha de Investigador (Simples).html e O Véu da Penumbra — Dossiê de Agente...).
+
+2
+Renomear para um nome sem espaço nem acento
+Dentro de cada arquivo
+Clique no nome do arquivo, clique no ícone de lápis (Edit this file) no canto superior direito do código, apague o nome na caixa de texto superior e digite investigador.html (ou penumbra.html no outro). Role até o final, clique em Commit changes... e confirme em Commit changes.
+Verification: Na tela principal do repositório, o arquivo passa a aparecer com o novo nome (investigador.html ou penumbra.html).
+
+3
+Abrir a ficha direto no navegador
+Após atualizar a página
+Abra [https://foxy727262.github.io/fichas-celubanco/investigador.html](https://foxy727262.github.io/fichas-celubanco/investigador.html) ou [https://foxy727262.github.io/fichas-celubanco/penumbra.html](https://foxy727262.github.io/fichas-celubanco/penumbra.html) no navegador.
+Verification: A ficha carrega sem 404 e já dá para testar na tela grande do PC mexendo nos atributos e acompanhando os derivados mudarem.
+
+Cadê as perks na ficha de investigador? Caralho, mano, aí você me fode, hein? Tipo assim, as mesmas coisas que tem aqui é para ter. Ó, não tem animal companheiro, tá ligado? É para ter animal companheiro também, entendeu? E tipo assim, vou até fazer para você fazer, tem cálculo para vida de animal também, entendeu? É as mesmas coisas para força, constituição, tamanho, destreza, aparência, essas coisas, também para o animal, tá ligado? E entendeu? Não é porque ele é porte médio que ele vai ter vida 18, entendeu? Eu quero que, tipo assim, a ficha do animal ali embaixo, animal companheiro, seja praticamente como a ficha de uma pessoa normal, entendeu? Com com suas coisas e, tipo assim, somas iguais, entendeu? Entendeu? Não mexe em nada ainda não, só para ver se você entendeu.
+
+Entendi o que você quer — não vou mexer no código ainda, só confirmo aqui para ver se bate certinho com o que você pediu:
+
+Perks na ficha de investigador: trazer a aba/seção de Perks com a mesma estrutura que você já curtia na outra ficha, em vez de deixar de fora da versão reduzida.
+
+Animal companheiro ali embaixo na ficha: criar um bloco/seção dedicado ao animal companheiro logo abaixo, funcionando praticamente como uma mini-ficha estruturada igual à de uma pessoa/investigador.
+
+Atributos e somas automáticas do animal: o animal tem seus próprios atributos (FOR, CON, TAM, DES, APA, etc.) e não usa porte fixo jogando vida travada (tipo "porte médio = 18 de vida"); em vez disso, ele usa as mesmas fórmulas e somas automáticas (vida, derivados, etc.) puxadas dos próprios atributos dele, como uma ficha normal.
+
+É exatamente isso que você quer ver montado quando for a hora de mexer no código?
+
+É, então você entendeu, porra. É só fazer então agora. Atualiza as duas fichas colocando também as perks. Porque, tipo assim, existe as perks eh de ocultista, né? Que é ocultista penumbra. Você vai criar uma de perks lá pra ficha de investigador, só que a única diferença vai ser que não tem eh as de ocultista, tá ligado? Combate armas, continua. Anotações e dossiê, continua. Eh, não vai ter essa de penumbra e oculto, entendeu? Não vai ter essa. Animais e companheiros do jeito que eu quis. E também vai mudar também a do do Véu da Penumbra, né? A ficha do oficial. Ó, essa logo ficou da hora, hein, mano, essa logo aqui atrás. Ficou da hora essa logo. Entendeu? Porra, é difícil, negão lindo?
+
+Fechado, mano! Vamos meter marcha nisso agora e atualizar as duas fichas do jeito exato que você pediu, sem enrolação.
+
+Aqui tá o que eu tô colocando nas duas versões agora:
+
+dossie_veu_da_penumbra.html (Ficha completa / oficial):
+
+Mantém a marca d'água da logo da Penumbra no fundo do jeito que você curtiu.
+
+Mantém o recálculo automático de tudo (FOR, CON, TAM, DES, INT, POD, SORTE, especialização e classificação mexendo sozinhos em PV, SAN, PE, PM, SORTE, MOV, DB, Corpo, Esquiva e Perícias).
+
+Mantém as abas de Perícias, Perks (incluindo as de Ocultista / Penumbra), Combate & Armas e Anotações & Dossiê.
+
+Adiciona o bloco de Animais & Companheiros com os próprios atributos do animal e cálculo automático a partir deles (sem vida fixa travada por porte).
+
+ficha_investigador_simples.html (Ficha reduzida / sem Penumbra ou ocultismo):
+
+Sem menção a Penumbra, ocultismo ou perks de ocultista.
+
+Ganha a aba de Perks focada apenas nas perks comuns/de investigação e ação.
+
+Mantém Combate & Armas e Anotações & Dossiê.
+
+Ganha também o bloco de Animais & Companheiros com atributos próprios e recálculo automático igual à estrutura de ficha normal (sem vida fixa por porte).
+
+Vou gerar primeiro o dossie_veu_da_penumbra.html atualizado e em seguida o ficha_investigador_simples.html atualizado.
+
+dossie_veu_da_penumbra.html [generated with web_code_canvas tool]
+
+ficha_investigador_simples.html [generated with web_code_canvas tool]
+
+Pronto, mano — os dois arquivos foram atualizados (dossie_veu_da_penumbra.html e ficha_investigador_simples.html):
+
+Na ficha do oficial (dossie_veu_da_penumbra.html): mantém a logo de fundo, o recálculo reativo geral, as abas com Perks (incluindo ocultista/penumbra), Combate & Armas e Anotações & Dossiê, além do módulo de Animais & Companheiros com atributos próprios e somas automáticas (sem vida fixa por porte).
+
+Na ficha de investigador (ficha_investigador_simples.html): sem nada de Penumbra ou ocultista, com a aba de Perks sem perks de ocultista, mantendo Combate & Armas e Anotações & Dossiê, e com Animais & Companheiros usando os próprios atributos do animal para calcular os valores automaticamente.
+
+Quer subir esses dois arquivos atualizados no GitHub agora ou conferir algum detalhe específico em alguma das abas?
+
+É literalmente isso. Agora você vai recriar aí de novo, mantendo tudo que já tá, tudo que já tá, só que na de investigador você vai adicionar as coisas que eu falei, entendeu? E também adicionar esse bagulho do animal companheiro que eu falei com você. É só isso que é para mexer, entendeu? Pegou, meu lindo? É isso, gostosão.
+
+Fechado, mano — recriei a ficha_investigador_simples.html mantendo tudo que já estava nela (visual em papel pólen, sem nada de Penumbra/ocultismo, recálculo automático em tempo real, Combate & Armas, Anotações & Dossiê e salvamento local/JSON) e adicionando exatamente o que você pediu:
+
+Aba de Perks (apenas perks comuns de investigação e ação, sem nenhuma perk de ocultista ou da Penumbra).
+
+Aba/Seção de Animais & Companheiros funcionando como uma mini-ficha completa igual à de uma pessoa: o animal tem os próprios atributos (FOR, CON, TAM, DES, APA, INT, POD), e PV Máx, MOV, DB, Corpo e Esquiva são calculados automaticamente a partir desses atributos (sem vida fixa travada por porte).
+
+web_code_canvas não foi modificado agora para o dossiê da Penumbra — estou gerando aqui a versão atualizada de ficha_investigador_simples.html.
+
+I will now recreate the single-file ficha_investigador_simples.html with the Pólen/Kraft dossier aesthetic, completely free of any Penumbra or occult references. It will include the unified reactive recalcularTudo() engine (separating damage/spent from maximum values), and all five requested tabs: Perícias, Perks (common investigation, combat, and utility only), Combate & Armas, Anotações & Dossiê, and Animais & Companheiros (each companion acting as a full mini-sheet with its own editable attributes and automatic calculations for PV, Esquiva, MOV, DB, and Corpo).
+
+Ficha de Investigador (Simples)
+17 de dez., 07:16
+I have recreated ficha_investigador_simples.html with all requested features, zero Penumbra or occult references, reactive calculations, and full mini-sheet support for animal companions.
+
+Cara, tem muita coisa aqui que, tipo assim, para quê? Né? Tipo, antropologia, sabe? Tipo assim, muitas dessas coisas dava para ser uma coisa só, tá ligado? Tipo, mano, tem coisas que, tipo assim, é a mesma coisa, só muda, tá ligado? Tipo assim, porra, tudo bem primeiros socorros, medicina, são coisas totalmente diferentes. Primeiros socorros é que você vai ajudar alguém que tá morrendo. Medicina, você vai recuperar a vida de alguém. Mas, tipo assim, antropologia, arqueologia, é porque isso aqui tá muito, ainda tá, tipo, naquele negócio, tá ligado? Tipo, arte, ofício, tá ligado? Arremessar. Caralho, mano. Que que é isso? Meu Deus do céu. Arremessar. Arremessar é com força, tá ligado? É lutar briga, se eu não me engano. Ou, tipo, é somado na sua força, você joga um d100, dependendo da sua força você acerta, entendeu? Arremessar é com sua força. É, sei lá, força e agilidade, tá ligado? Não, força mais agilidade não faz nem sentido. Mas, entendeu? Tipo, tem muita coisa aqui que a maioria dá, tipo, dava para ser uma coisa só ou nem precisava, entendeu? Tipo essas coisas que estão, tem um só, um, um, um, tá ligado? Tipo, essa outra aqui tá mil vezes melhor, tá ligado? Essa, tipo assim, obviamente eu prefiro que seja armas de fogo pistola, armas de fogo rifle, entendeu? Do que só armas de, eh, pistolas, rifles, entendeu? Tipo, tem algumas podem ser mais explicativas. E na parte de lábia, entendeu? Legal, entendeu? Ah, eh, natação. Porra, natação vai ser seu movimento reduzido, tá ligado? Tipo, na metade. Não precisa, tipo assim, ah, você sabe nadar? Joga, se você diz que tá sabe nadar, então você nada. Mas nadar é metade do seu negócio, tá ligado? Ah, não sei explicar, mano. Tipo assim, acho que você me entendeu, né? Você me entendeu. Que que você acha disso? Sem mexer em nada ainda.
+
+Acho que você tá 100% certo no ponto central: perícia demais e sobreposta só trava o jogo. Quando tem 30 e tantos nomes colados do sistema base, metade ninguém usa na mesa e outra metade faz o jogador ficar caçando qual quadrinho marca.   
+image_889cc6.jpg
+
+Ainda não vou mexer no código — aqui vai o que eu entendi da sua visão e como eu enxergo cada parte:
+
+Cortar redundância e juntar o que é parecido: coisas como Antropologia e Arqueologia (ou Ciência, Contabilidade, Direito, Psicanálise, Psicologia...) acabam virando um monte de caixinha que raramente entra em cena. Juntar em blocos mais amplos ou cortar o que não serve para a mesa deixa a ficha muito mais limpa e rápida na hora de jogar.
+
+Diferença real entre Primeiros Socorros e Medicina: faz total sentido manter separado — primeiros socorros é estancar o sangramento e segurar a onda na hora do aperto; medicina é tratamento/recuperação mais séria.
+
+Arremessar vs. Lutar (Brigar): faz muito sentido questionar Arremessar como perícia solta cheia de regra. Se alguém joga um objeto ou arma de arremesso, faz muito mais sentido puxar de Lutar (Brigar) / FOR (ou ser um ataque/teste ligado à força/pontaria) em vez de inflar a lista com mais uma perícia que ninguém marca.
+
+Nomes mais claros e diretos: curti demais a ideia de usar nomes como Armas de Fogo (Pistola) e Armas de Fogo (Rifle) — fica óbvio na hora o que é. E na parte de Lábia (e social em geral), colocar descrições curtas do que funciona na prática ajuda quem tá com a ficha na mão.
+
+Natação virar regra de movimento e não teste chato: se o cara sabe nadar, ele nada — não precisa ficar rolando dado para saber se afunda na piscina/rio, só anda com metade do movimento (MOV / 2) e pronto. Isso deixa a regra muito mais fluida e fiel ao jeito que você quer narrar.
+
+Na real, enxugar essa grade de perícias e deixar só o que realmente importa para a sua mesa vai deixar a ficha bem mais cara do seu sistema do que uma cópia engessada de livro.
+
+Você quer que a gente liste quais perícias manter, juntar ou cortar antes de eu tocar no código, ou já tem na cabeça o que fica e o que sai?
+
+Então, aí eu tô vendo aqui a a ficha, né? E, tipo assim, legal, você fez aqui a parte de animais companheiros, adicionar animal, legal. Só que ainda na espécie raça, você tirou uma coisa que era legal, que era a parte de porte médio, tá ligado? Que aí ser porte médio, você não precisa botar a raça do cachorro. Tipo assim, beleza, coloca a raça. Colocou a raça, entendeu? Eh, só que a soma de valores do do animal, tá ligado? É diferente da soma do ser humano, né? Eu tinha um um bagulho mais específico para isso, tá ligado? Para te mostrar. Só que eu acho que eu perdi, entendeu? Tinha algo mais específico, tipo, que falava perfeitamente, sabe? Como é que era a soma de coisa dos animais. Tinha até a DB do animal, entendeu? Aí, sabe? Tinha tinha essas coisas. Só que eu acho que eu perdi esse esse negocinho. Um negocinho pequenininho que faz sarabibinho, entendeu? Eu tô vendo se eu acho aqui para mim poder te mostrar. Pô, ai caraca, agora que eu não vou lembrar mesmo o nome da IA que eu guardava as coisas, mano. Ah, vou lembrar agora, enquanto eu tô falando aqui. Eu vou ir no meu histórico, pesquisar selo banco. Se eu pesquisar selo banco, eu aqui o app Nation. Aqui, se eu não me engano, vai ter o guia completo e vai mostrar onde fica o DB dos animais. Porra, aí, por favor, esteja aqui. Porte físico, aqui, ó, tabela de de coisa deles, entendeu? Vou vou mandar para você, eh não precisa falar nada ainda, não precisa nem me responder. Eu vou mandar depois desse dessa mensagem você o que é os bagulhos certinho. Aí, tipo, para você ter uma base, você adicionar lá no livro depois. Não precisa adicionar no livro agora, a gente ainda tá na ficha. Porque, né, para você pegar, tipo, depois o cálculo certinho, né, de soma, entendeu? Para poder ser adicionar no cálculo de coisa dos animais. Mas eu gostei daquela coisa que tava antes, que tinha o porte, né, qual que é o porte do animal e ele não precisava, né? Qualquer coisa, ah, já tá bom, né? Colocar uma abinha de pontos liberto também, se conseguir, uma coisinha lá nas perícias, qualquer coisa. Colocar pontos liberto que seja que eles modificam do jeito que eles quiser, tá ligado? Eh, tipo assim, é só para guardar o valor que eles têm, né? Caso eles não gastem tudo também, né, eles vão perder os pontos. Mas para saber, porque eu gostei, tipo assim, ó, porte médio, né? porte médio, 50 pontos. Tudo bem, só deixa isso, médio 50 pontos. Aí esse bagulho de sinergia animal sincronizada, ah, que se mexer lá, mexe aqui, né? Deixa eu ver. Deixa eu botar 50, né, que é o bagulho. Ah, mexe lá. Beleza, entendi. Mordidas e ataques, qualquer coisa, faz que nem combate armas, que você consegue adicionar adicionar habilidade, né? Porque tem gente que talvez não vai querer mordida tática, vai querer que o cachorro só seja farejador, entendeu? Então, é melhor assim. Equipamento do animal, legal deixar essa abinha aqui. A raça, que alguém escreva depois. Esse jeito de PV que você deixou, esquiva, movimento, DB e corpo, gostei também, pode manter isso aqui na próxima atualização. E é isso por enquanto. Ainda não criei nada, eu ainda vou mandar os bagulhos ainda para você.
+
+Fechado, mano — entendido e anotado sem mexer em nada ainda. Vou ficar aqui quieto esperando você mandar os bagulhos e as tabelas que você achou.
+
+Só deixando registrado o que já ficou claro para quando você mandar os dados e a gente for atualizar a ficha:
+
+Porte + Raça: voltar a ter o porte (tipo porte médio / 50 pontos) e manter o campo de raça livre para escrever.
+
+Somas e DB do animal: usar a tabela/regras específicas que você vai mandar para o cálculo de atributos, vida e DB do animal, mantendo o visual que você curtiu para PV, esquiva, movimento, DB e corpo.
+
+Sinergia animal: manter sincronizado quando mexer de um lado para o outro.
+
+Ataques/habilidades e equipamento: lista dinâmica estilo "Combate & Armas" para adicionar/remover ataques ou habilidades (como farejador, mordida, etc.) e manter a aba de equipamento do animal.
+
+Pontos livres nas perícias: colocar um contador/campo para guardar pontos que sobrarem sem gastar na hora.
+
+Manda aí o que você encontrar quando estiver pronto — sem pressa, tô aqui.
+
+TABELA DE ANIMAIS COMPANHEIROS
+
+PORTE PEQUENO (Custo: 30 Pontos Libertos) – Ratos, Gambás, Corujas, AvesAtributos: FOR: 1D6 x 5 | CON: 2D6 x 5 | TAM: 1D6 x 5 | DES: 4D6 x 5
+Status: 6 a 10 PV | Esquiva: 50% a 70% (Infiltração, vigilância e distração).
+PORTE MÉDIO (Custo: 50 Pontos Libertos) – Cães K-9, Gatos, RaposasAtributos: FOR: 3D6 x 5 | CON: 3D6 x 5 | TAM: 2D6 x 5 | DES: (3D6 + 3) x 5
+Status: PV: (CON + TAM) / 10 + 10 (18 a 22 PV) | Esquiva: Metade da DES
+Ataque & Perícias: Mordida Tática (60%) – Dano: 1D8 + DB | Faro Treinado (80%), Alerta/Escutar (70%), Atropelar/Derrubar (50%).
+PORTE GRANDE (Custo: 70 Pontos Libertos) – Cavalos, Mulas, Cães Molossos GrandesAtributos: FOR: (4D6 + 6) x 5 | CON: (3D6 + 6) x 5 | TAM: (4D6 + 6) x 5 | DES: 2D6 x 5
+Status: PV: (CON + TAM) / 10 + 10 (25 a 30 PV) | Esquiva: Metade da DES
+Ataque: Coice / Patada (50%) – Dano: 1D10 + DB.
+BÔNUS DE DANO (DB) DOS ANIMAIS (FOR + TAM)
+
+Soma de 1 a 64: DB = -2 | Soma de 65 a 84: DB = -1 | Soma de 85 a 128: DB = 0 | Soma de 129 a 168: DB = +1D4 | Soma de 169 a 200: DB = +1D6.
+Anotado e guardado, mano! Agora sim ficou redondo — com essa tabela oficial do seu sistema dá para deixar a parte de Animais Companheiros 100% fiel nas duas fichas.
+
+Deixa eu só confirmar rapidinho o que vai entrar na lógica automática quando você mandar atualizar os arquivos:
+
+Seletor de Porte (com custo em Pontos Libertos):
+
+Porte Pequeno (30 pts): Ratos, Gambás, Corujas, Aves — rolagens/base FOR: 1D6×5, CON: 2D6×5, TAM: 1D6×5, DES: 4D6×5 (PV 6 a 10 | Esquiva 50% a 70%).
+
+Porte Médio (50 pts): Cães K-9, Gatos, Raposas — FOR: 3D6×5, CON: 3D6×5, TAM: 2D6×5, DES: (3D6+3)×5.
+
+Porte Grande (70 pts): Cavalos, Mulas, Cães Molossos Grandes — FOR: (4D6+6)×5, CON: (3D6+6)×5, TAM: (4D6+6)×5, DES: 2D6×5.
+
+Fórmula automática de PV e Esquiva:
+
+PV Máx: (CON + TAM) / 10 + 10 (usando os atributos próprios do animal).
+
+Esquiva: DES / 2 (para Médio e Grande; e na faixa 50%–70% pro Pequeno).
+
+Bônus de Dano (DB) específico dos Animais (FOR + TAM):
+
+1 a 64 → -2
+
+65 a 84 → -1
+
+85 a 128 → 0
+
+129 a 168 → +1D4
+
+169 a 200 → +1D6
+
+Ataques, Perícias e Equipamento:
+
+Botão para adicionar/remover habilidades e ataques do jeito que o jogador quiser (já podendo vir com sugestões prontas por porte, tipo Mordida Tática 60% – 1D8 + DB no Médio ou Coice/Patada 50% – 1D10 + DB no Grande, mas livre para quem quiser só um cão farejador).
+
+Campo de Raça livre, Sinergia Animal sincronizada e abinha de Equipamento do Animal.
+
+Campo de Pontos Libertos lá na aba de Perícias para guardar e descontar os pontos (inclusive os 30/50/70 do animal).
+
+Quer que eu já atualize as duas fichas (dossie_veu_da_penumbra.html e ficha_investigador_simples.html) com essa tabela e também enxugue a lista de perícias que a gente falou agora há pouco, ou vai mandar mais algum pedaço de regra antes?
+
+É isso mesmo. É isso mesmo aí que você pensou. Só que aquela coisa, como é que eu quero que seja construído? Nessa parte de animal companheiro, você vai ter a opção de nome, vai manter esses quadradinhos aqui de vida, esquiva, movimento, DB, corpo, que ao mexer em força, constituição, tamanho, destreza, inteligência, poder e aparência, eles mexem. Só que eu acho que animal não precisa de inteligência, até porque inteligência, muitas vezes, é para pontos abertos, né? Então, tipo assim, não é que ele vai ser burro, é que ele não precisa dessa coisinha, sabe? Aí tem só uma caixinha para salvar os pontos abertos, igual é a parte ali de de dinheiro, sabe? Você vem aqui, mexe no dinheiro, só para tipo adicionar para as pessoa ver quantos pontos abertos ela tem ainda para gastar, sabe? Eu gostei dessa opção, tipo clicar e adicionar animal, sabe? Para quem não quiser, aí não precisa, entendeu? E acho que é só isso mesmo que precisa mexer. O resto, deixa eu ver como é que tá aqui. É, as perícias aqui dessa página ainda tá sem mexer ainda. Mas você entendeu, né? Então já cria aí, pode criar já. Quero ver como é que vai ficar.
+
+Vou atualizar o arquivo ficha_investigador_simples.html mantendo a estética de dossiê em papel pólen/kraft, tipografia clássica com detalhes em vermelho/sépia e salvamento automático no localStorage com exportação/importação JSON — sem nenhuma menção a Penumbra, ocultismo ou perks de ocultista.
+
+As mudanças aplicadas seguem exatamente o que foi pedido:
+
+Cabeçalho: inclui Pontos Libertos (caixinha editável no mesmo estilo de Dinheiro) para acompanhar pontos livres.
+
+Atributos principais & derivados: FOR, CON, TAM, DES, INT, POD, EDU, APA e SORTE, com recálculo reativo de PV Máx = ⌊(CON+TAM)/10⌋, SAN Máx = POD, PE/PM Máx = ⌊POD/5⌋, MOV, DB, Corpo e Esquiva Base = ⌊DES/2⌋.
+
+Perícias: lista enxuta e prática (sem redundâncias excessivas), busca rápida, nomes claros (Armas de Fogo (Pistola), Armas de Fogo (Rifle), Lutar (Brigar), Primeiros Socorros vs Medicina) e Sinergia Animal sincronizada com a aba de Animais.
+
+Perks: apenas perks comuns de investigação, combate, utilidade e sobrevivência, com botão para adicionar perks personalizadas.
+
+Animais & Companheiros: começa vazio com + Adicionar Animal. Cada animal tem Nome, Raça livre, seletor de Porte (Pequeno 30 pts, Médio 50 pts, Grande 70 pts), botão para Rolar Atributos do Porte, atributos FOR, CON, TAM, DES, POD e APA (sem INT), cálculo automático de PV Máx = ⌊(CON+TAM)/10⌋ + 10, Esquiva = ⌊DES/2⌋, MOV, DB específico de animais, Corpo, Sinergia Animal sincronizada, lista dinâmica de Ataques & Habilidades e área de Equipamento do Animal.
+
+Ficha de Investigador (Simples)
+
+
+
+A ficha ficha_investigador_simples.html está atualizada com a aba de Perks comuns (e botão para adicionar perks personalizadas), Perícias enxutas com Sinergia Animal sincronizada, campo de Pontos Libertos no cabeçalho e Animais & Companheiros completo (com Porte 30/50/70 pts, botão de rolagem, sem INT, PV Máx ⌊(CON+TAM)/10⌋+10, DB específico dos animais, ataques/habilidades dinâmicos e equipamento). Se quiser testar agora ou ajustar algum detalhe nas fórmulas ou no visual, é só avisar!
+
+??????????????????
+
+Pô, foi mal mesmo por isso, mano! Deu ruim na hora de gerar o código e acabou saindo o texto JavaScript solto visível na tela em vez de ficar tudo escondido dentro das tags <script> e <style> certinhas.
+
+Aqui está o porquê de ter acontecido e o que eu vou consertar agora:
+
+Algumas aspas ou caracteres dentro das template literals (...) quebraram o fechamento do <script> ou do HTML, fazendo o navegador renderizar código como texto comum na página.
+
+Vou refazer o arquivo ficha_investigador_simples.html bem limpinho, testando a estrutura das tags <style>, corpo da ficha e <script> para não vazar código nenhum na tela, mantendo exatamente tudo o que você pediu (lista enxuta de perícias, perks sem ocultismo, pontos libertos e animais companheiros com as somas e sem inteligência).
+
+Vou gerar o arquivo corrigido agora mesmo.
+
+HTML
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1762,3 +2023,1969 @@
   </script>
 </body>
 </html>
+Agora o código está limpo e isolado dentro de <script> e <style>, sem texto solto na tela. Assim que você testar esse arquivo no navegador e confirmar se carregou direitinho, me avisa se quer ajustar mais alguma coisa!
+
+Oxe, carai, você mandou só a linha de código inteiro do bagulho. Por que você fez isso? Só mandar o arquivo aí, carai. Meu Deus do céu. E ainda bem que você fez uma coisa que eu tava sentindo falta, porque no Véu da Penumbra tem como você colocar fotinha, tá ligado? É todo bonitinho o Véu da Penumbra, aí você vai lá e faz ele aqui. E, tipo assim, a logo da Penumbra dá para continuar na porra do da ficha do investigador, não tem problema nenhum, pô. Eu não acho um problema, tá ligado? Não acho.
+
+Seu arquivo HTML está pronto
+
+Ícone do app HTML
+ficha_investigador_simples
+ HTML 
+Foi mal ter colado o código solto antes — agora já foi direto como arquivo pronto para baixar e abrir no navegador ou subir no GitHub.
+
+Coloquei exatamente o que você pediu nessa versão de ficha_investigador_simples.html:
+
+Logo da Penumbra mantida no topo e como marca d'água bem suave no fundo da folha.
+
+Área de foto/retrato no bloco de identificação (com botão para subir imagem do PC/celular e botão de limpar, salvando junto no navegador e no JSON).
+
+Pontos Libertos no mesmo bloco de recursos/dinheiro.
+
+Perícias enxutas com Sinergia Animal sincronizada.
+
+Perks comuns (sem ocultismo) + opção de criar perks personalizadas.
+
+Animais & Companheiros com Porte Pequeno/Médio/Grande (30/50/70 pts), botão de rolar atributos do porte, sem INT, PV Máx (CON+TAM)/10 + 10, Esquiva DES/2, DB de animais, lista dinâmica de ataques/habilidades e equipamento.
+
+Pode baixar, abrir direto no navegador e me dizer se ficou do jeito que você queria!
+
+
+
+
+
+
+
+O Gemini é uma IA e pode cometer erros.
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ficha de Investigador — Dossiê de Campo</title>
+  <style>
+    :root {
+      --papel: #f2ead8;
+      --papel-escuro: #e3d5b8;
+      --kraft: #cbb790;
+      --tinta: #241c15;
+      --tinta-suave: #5a4b3c;
+      --borda: #8b7355;
+      --vinho: #7a1c1c;
+      --vinho-claro: #a32929;
+      --verde-arquivo: #2f4f38;
+      --sombra: rgba(36, 28, 21, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #1c1713;
+      background-image: radial-gradient(circle at top, #2d241d 0%, #16110e 100%);
+      color: var(--tinta);
+      font-family: "Georgia", "Times New Roman", serif;
+      padding: 20px 12px 60px;
+      line-height: 1.45;
+    }
+
+    .folha {
+      max-width: 1080px;
+      margin: 0 auto;
+      background-color: var(--papel);
+      background-image:
+        linear-gradient(90deg, rgba(139, 115, 85, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(139, 115, 85, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 20% 15%, rgba(255, 250, 238, 0.65), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(168, 140, 98, 0.22), transparent 60%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+      border: 1px solid var(--borda);
+      border-radius: 4px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(139, 115, 85, 0.25);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Marca d'água da Penumbra no fundo */
+    .marca-dagua {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 440px;
+      height: 440px;
+      opacity: 0.045;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .conteudo-folha {
+      position: relative;
+      z-index: 1;
+    }
+
+    .carimbo-topo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px double var(--borda);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .topo-esquerda {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .emblema-topo {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .titulo-dossie h1 {
+      font-size: 1.55rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--tinta);
+    }
+
+    .titulo-dossie p {
+      font-size: 0.85rem;
+      color: var(--tinta-suave);
+      font-style: italic;
+    }
+
+    .selo {
+      border: 2px solid var(--vinho);
+      color: var(--vinho);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      background: rgba(122, 28, 28, 0.05);
+    }
+
+    .barra-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    button, .btn-label {
+      background: var(--papel-escuro);
+      color: var(--tinta);
+      border: 1px solid var(--borda);
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background 0.15s, transform 0.08s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    button:hover, .btn-label:hover {
+      background: var(--kraft);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button.primario {
+      background: var(--vinho);
+      color: #fbf6eb;
+      border-color: #541010;
+    }
+
+    button.primario:hover {
+      background: var(--vinho-claro);
+    }
+
+    button.perigo {
+      background: transparent;
+      color: var(--vinho);
+      border-color: var(--vinho);
+    }
+
+    button.perigo:hover {
+      background: rgba(122, 28, 28, 0.1);
+    }
+
+    .bloco {
+      background: rgba(255, 251, 242, 0.62);
+      border: 1px solid var(--borda);
+      border-radius: 3px;
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px var(--sombra);
+    }
+
+    .bloco-titulo {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--vinho);
+      border-bottom: 1px solid rgba(139, 115, 85, 0.45);
+      padding-bottom: 5px;
+      margin-bottom: 12px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Layout Identificação + Foto */
+    .identificacao-layout {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .foto-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: var(--papel-escuro);
+      border: 1.5px solid var(--borda);
+      padding: 8px;
+      border-radius: 3px;
+      box-shadow: inset 0 0 10px rgba(36, 28, 21, 0.12);
+    }
+
+    .foto-frame {
+      width: 135px;
+      height: 165px;
+      background: #dfd3ba;
+      border: 1px dashed var(--borda);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      color: var(--tinta-suave);
+      font-size: 0.78rem;
+      padding: 6px;
+    }
+
+    .foto-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .foto-acoes {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .foto-acoes .btn-label,
+    .foto-acoes button {
+      padding: 4px 8px;
+      font-size: 0.72rem;
+    }
+
+    .grid-cabecalho {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .campo label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--tinta-suave);
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: #fffdf8;
+      border: 1px solid var(--borda);
+      border-radius: 2px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--tinta);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(122, 28, 28, 0.35);
+      border-color: var(--vinho);
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .grid-atributos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 10px;
+    }
+
+    .attr-box {
+      background: var(--papel-escuro);
+      border: 1px solid var(--borda);
+      border-radius: 3px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .attr-box .sigla {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: var(--vinho);
+      letter-spacing: 1px;
+    }
+
+    .attr-box .nome-attr {
+      font-size: 0.7rem;
+      color: var(--tinta-suave);
+      margin-bottom: 4px;
+    }
+
+    .attr-box input {
+      text-align: center;
+      font-weight: bold;
+      font-size: 1rem;
+      padding: 4px;
+    }
+
+    .attr-sub {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      color: var(--tinta-suave);
+    }
+
+    .grid-status {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .status-card {
+      border: 1px solid var(--borda);
+      background: #fffcf5;
+      border-radius: 3px;
+      padding: 10px;
+    }
+
+    .status-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .status-topo strong {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--tinta);
+    }
+
+    .status-topo span.max-badge {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: var(--vinho);
+    }
+
+    .status-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .grid-derivados {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .derivado-box {
+      background: var(--papel-escuro);
+      border: 1px solid var(--borda);
+      padding: 8px 10px;
+      border-radius: 3px;
+    }
+
+    .derivado-box .rotulo {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--tinta-suave);
+      font-weight: bold;
+    }
+
+    .derivado-box .valor {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--tinta);
+      margin-top: 2px;
+    }
+
+    .abas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 2px solid var(--borda);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .aba-btn.ativa {
+      background: var(--vinho);
+      color: #fffaf0;
+      border-color: var(--vinho);
+    }
+
+    .painel-aba {
+      display: none;
+    }
+
+    .painel-aba.ativa {
+      display: block;
+    }
+
+    .pericias-topo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lista-pericias {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 8px;
+    }
+
+    .pericia-item {
+      display: grid;
+      grid-template-columns: 20px 1fr 62px 58px 58px;
+      align-items: center;
+      gap: 6px;
+      background: #fffdf8;
+      border: 1px solid rgba(139, 115, 85, 0.55);
+      padding: 6px 8px;
+      border-radius: 2px;
+      font-size: 0.85rem;
+    }
+
+    .pericia-item.marcada {
+      background: rgba(122, 28, 28, 0.06);
+      border-color: var(--vinho);
+    }
+
+    .pericia-nome {
+      font-weight: bold;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pericia-base {
+      font-size: 0.74rem;
+      color: var(--tinta-suave);
+      text-align: right;
+    }
+
+    .pericia-item input[type="number"] {
+      padding: 3px 5px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .pericia-total {
+      text-align: center;
+      font-weight: bold;
+      color: var(--vinho);
+      font-size: 0.86rem;
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .perk-card {
+      background: #fffdf8;
+      border: 1px solid var(--borda);
+      border-radius: 3px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .perk-card.ativa {
+      border-color: var(--verde-arquivo);
+      background: rgba(47, 79, 56, 0.07);
+    }
+
+    .perk-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .perk-custo {
+      font-size: 0.75rem;
+      font-weight: bold;
+      background: var(--papel-escuro);
+      padding: 2px 6px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .perk-desc {
+      font-size: 0.8rem;
+      color: var(--tinta-suave);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      background: #fffdf8;
+    }
+
+    th, td {
+      border: 1px solid var(--borda);
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--papel-escuro);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    .animal-card {
+      border: 1.5px solid var(--borda);
+      background: rgba(255, 252, 244, 0.85);
+      border-radius: 4px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .animal-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--borda);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .animal-attrs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .animal-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .rodape-nota {
+      margin-top: 20px;
+      font-size: 0.76rem;
+      color: var(--tinta-suave);
+      text-align: center;
+      border-top: 1px dashed var(--borda);
+      padding-top: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .identificacao-layout {
+        grid-template-columns: 1fr;
+      }
+      .foto-box {
+        margin: 0 auto;
+        width: fit-content;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .folha {
+        padding: 14px;
+      }
+      .pericia-item {
+        grid-template-columns: 18px 1fr 54px 52px;
+      }
+      .pericia-base {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="folha">
+    <!-- Marca d'água da logo da Penumbra no fundo -->
+    <svg class="marca-dagua" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" fill="none" stroke="#241c15" stroke-width="4" />
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#241c15" stroke-width="1.5" stroke-dasharray="4 4" />
+      <path d="M25 100 Q100 35 175 100 Q100 165 25 100 Z" fill="none" stroke="#241c15" stroke-width="5" />
+      <circle cx="100" cy="100" r="26" fill="#241c15" />
+      <circle cx="108" cy="92" r="10" fill="#f2ead8" />
+      <line x1="100" y1="14" x2="100" y2="38" stroke="#241c15" stroke-width="3" />
+      <line x1="100" y1="162" x2="100" y2="186" stroke="#241c15" stroke-width="3" />
+      <line x1="14" y1="100" x2="36" y2="100" stroke="#241c15" stroke-width="3" />
+      <line x1="164" y1="100" x2="186" y2="100" stroke="#241c15" stroke-width="3" />
+    </svg>
+
+    <div class="conteudo-folha">
+      <div class="carimbo-topo">
+        <div class="topo-esquerda">
+          <svg class="emblema-topo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Penumbra">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#7a1c1c" stroke-width="6" />
+            <circle cx="100" cy="100" r="76" fill="none" stroke="#241c15" stroke-width="2" />
+            <path d="M28 100 Q100 40 172 100 Q100 160 28 100 Z" fill="none" stroke="#241c15" stroke-width="6" />
+            <circle cx="100" cy="100" r="24" fill="#7a1c1c" />
+            <circle cx="108" cy="92" r="9" fill="#f2ead8" />
+          </svg>
+          <div class="titulo-dossie">
+            <h1>Ficha de Investigador</h1>
+            <p>Registro de campo, perícias, habilidades, equipamentos e companheiros animais</p>
+          </div>
+        </div>
+        <div class="selo">Arquivo de Campo</div>
+      </div>
+
+      <div class="barra-acoes">
+        <button type="button" class="primario" id="btnSalvarAgora">Salvar Ficha</button>
+        <button type="button" id="btnExportarJson">Exportar JSON</button>
+        <label class="btn-label" for="inputImportarJson">
+          Importar JSON
+          <input type="file" id="inputImportarJson" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button type="button" class="perigo" id="btnLimparFicha">Limpar Ficha</button>
+      </div>
+
+      <section class="bloco">
+        <div class="bloco-titulo">Identificação, Retrato &amp; Recursos</div>
+        <div class="identificacao-layout">
+          <div class="foto-box">
+            <div class="foto-frame" id="fotoPreview">
+              <span>Sem retrato<br/>anexado</span>
+            </div>
+            <div class="foto-acoes">
+              <label class="btn-label" for="inputFoto">
+                Subir Foto
+                <input type="file" id="inputFoto" accept="image/*" style="display:none;" />
+              </label>
+              <button type="button" class="perigo" id="btnRemoverFoto" title="Remover foto">Limpar</button>
+            </div>
+          </div>
+
+          <div class="grid-cabecalho">
+            <div class="campo">
+              <label for="nomeInvestigador">Nome do Investigador</label>
+              <input type="text" id="nomeInvestigador" placeholder="Ex.: Arthur Pendelton" />
+            </div>
+            <div class="campo">
+              <label for="ocupacao">Ocupação / Papel</label>
+              <input type="text" id="ocupacao" placeholder="Ex.: Detetive Particular, Médico" />
+            </div>
+            <div class="campo">
+              <label for="idade">Idade</label>
+              <input type="number" id="idade" min="1" max="120" value="30" />
+            </div>
+            <div class="campo">
+              <label for="residencia">Local / Base</label>
+              <input type="text" id="residencia" placeholder="Cidade ou base de operações" />
+            </div>
+            <div class="campo">
+              <label for="dinheiro">Dinheiro / Recursos</label>
+              <input type="text" id="dinheiro" placeholder="Ex.: R$ 1.250 / Poupança" />
+            </div>
+            <div class="campo">
+              <label for="pontosLibertos">Pontos Libertos</label>
+              <input type="number" id="pontosLibertos" value="0" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco">
+        <div class="bloco-titulo">Atributos Principais</div>
+        <div class="grid-atributos">
+          <div class="attr-box">
+            <div class="sigla">FOR</div>
+            <div class="nome-attr">Força</div>
+            <input type="number" id="attr_for" min="1" max="200" value="50" />
+            <div class="attr-sub" id="sub_for">Metade: 25 | Quinto: 10</div>
+          </div>
+          <div class="attr-box">
+            <div class="sigla">CON</div>
+            <div class="nome-attr">Constituição</div>
+            <input type="number" id="attr_con" min="1" max="200" value="50" />
+            <div class="attr-sub" id="sub_con">Metade: 25 | Quinto: 10</div>
+          </div>
+          <div class="attr-box">
+            <div class="sigla">TAM</div>
+            <div class="nome-attr">Tamanho</div>
+            <input type="number" id="attr_tam" min="1" max="200" value="50" />
+            <div class="attr-sub" id="sub_tam">Metade: 25 | Quinto: 10</div>
+          </div>
+          <div class="attr-box">
+            <div class="sigla">DES</div>
+            <div class="nome-attr">Destreza</div>
+            <input type="number" id="attr_des" min="1" max="200" value="50" />
+            <div class="attr-sub" id="sub_des">Metade: 25 | Quinto: 10</div>
+          </div>
+          <div class="attr-box">
+            <div class="sigla">APA</div>
+            <div class="nome-attr">Aparência</div>
+            <input type="number" id="attr_apa" min="1" max="200" value="50" />
+            <div class="attr-sub" id="sub_apa">Metade: 25 | Quinto: 10</div>
+          </div>
+          <div class="attr-box">
+            <div class="sigla">INT</div>
+            <div class="nome-attr">Inteligência</div>
+            <input type="number" id="attr_int" min="1" max="200" value="50" />
+            <div class="attr-sub" id="sub_int">Metade: 25 | Quinto: 10</div>
+          </div>
+          <div class="attr-box">
+            <div class="sigla">POD</div>
+            <div class="nome-attr">Poder</div>
+            <input type="number" id="attr_pod" min="1" max="200" value="50" />
+            <div class="attr-sub" id="sub_pod">Metade: 25 | Quinto: 10</div>
+          </div>
+          <div class="attr-box">
+            <div class="sigla">EDU</div>
+            <div class="nome-attr">Educação</div>
+            <input type="number" id="attr_edu" min="1" max="200" value="50" />
+            <div class="attr-sub" id="sub_edu">Metade: 25 | Quinto: 10</div>
+          </div>
+          <div class="attr-box">
+            <div class="sigla">SOR</div>
+            <div class="nome-attr">Sorte</div>
+            <input type="number" id="attr_sor" min="0" max="200" value="50" />
+            <div class="attr-sub" id="sub_sor">Metade: 25 | Quinto: 10</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco">
+        <div class="bloco-titulo">Condição &amp; Derivados Automáticos</div>
+        <div class="grid-status">
+          <div class="status-card">
+            <div class="status-topo">
+              <strong>Pontos de Vida (PV)</strong>
+              <span class="max-badge" id="pvMaxBadge">Máx: 10</span>
+            </div>
+            <div class="status-inputs">
+              <div class="campo">
+                <label for="pvAtual">PV Atual</label>
+                <input type="number" id="pvAtual" value="10" />
+              </div>
+              <div class="campo">
+                <label for="pvBonus">Bônus / Extra</label>
+                <input type="number" id="pvBonus" value="0" />
+              </div>
+            </div>
+          </div>
+
+          <div class="status-card">
+            <div class="status-topo">
+              <strong>Sanidade (SAN)</strong>
+              <span class="max-badge" id="sanMaxBadge">Máx: 50</span>
+            </div>
+            <div class="status-inputs">
+              <div class="campo">
+                <label for="sanAtual">SAN Atual</label>
+                <input type="number" id="sanAtual" value="50" />
+              </div>
+              <div class="campo">
+                <label for="sanBonus">Bônus / Extra</label>
+                <input type="number" id="sanBonus" value="0" />
+              </div>
+            </div>
+          </div>
+
+          <div class="status-card">
+            <div class="status-topo">
+              <strong>Pontos de Esforço (PE)</strong>
+              <span class="max-badge" id="peMaxBadge">Máx: 10</span>
+            </div>
+            <div class="status-inputs">
+              <div class="campo">
+                <label for="peAtual">PE Atual</label>
+                <input type="number" id="peAtual" value="10" />
+              </div>
+              <div class="campo">
+                <label for="peBonus">Bônus / Extra</label>
+                <input type="number" id="peBonus" value="0" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-derivados">
+          <div class="derivado-box">
+            <div class="rotulo">Movimento (MOV)</div>
+            <div class="valor" id="movValor">8</div>
+          </div>
+          <div class="derivado-box">
+            <div class="rotulo">Nadar (Metade MOV)</div>
+            <div class="valor" id="nadarValor">4</div>
+          </div>
+          <div class="derivado-box">
+            <div class="rotulo">Bônus de Dano (DB)</div>
+            <div class="valor" id="dbValor">0</div>
+          </div>
+          <div class="derivado-box">
+            <div class="rotulo">Corpo</div>
+            <div class="valor" id="corpoValor">0</div>
+          </div>
+          <div class="derivado-box">
+            <div class="rotulo">Esquiva Base</div>
+            <div class="valor" id="esquivaValor">25%</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="abas" role="tablist">
+        <button type="button" class="aba-btn ativa" data-aba="pericias">Perícias</button>
+        <button type="button" class="aba-btn" data-aba="perks">Perks</button>
+        <button type="button" class="aba-btn" data-aba="combate">Combate &amp; Armas</button>
+        <button type="button" class="aba-btn" data-aba="anotacoes">Anotações &amp; Dossiê</button>
+        <button type="button" class="aba-btn" data-aba="animais">Animais &amp; Companheiros</button>
+      </div>
+
+      <div id="aba-pericias" class="painel-aba ativa">
+        <section class="bloco">
+          <div class="bloco-titulo">
+            <span>Perícias de Investigação e Campo</span>
+            <span id="contadorPericias" style="font-size:0.78rem; color:var(--tinta-suave);"></span>
+          </div>
+          <div class="pericias-topo">
+            <p style="font-size:0.82rem; color:var(--tinta-suave);">
+              Marque as perícias treinadas e ajuste os pontos investidos. Natação usa metade do MOV quando você sabe nadar.
+            </p>
+            <input type="text" id="filtroPericia" placeholder="Buscar perícia..." style="max-width:240px;" />
+          </div>
+          <div class="lista-pericias" id="listaPericias"></div>
+        </section>
+      </div>
+
+      <div id="aba-perks" class="painel-aba">
+        <section class="bloco">
+          <div class="bloco-titulo">Perks de Investigador (Sem Ocultismo)</div>
+          <div class="perks-grid" id="gridPerks"></div>
+
+          <div class="bloco-titulo" style="margin-top:14px;">Adicionar Perk Personalizada</div>
+          <div class="grid-cabecalho">
+            <div class="campo">
+              <label for="novaPerkNome">Nome da Perk</label>
+              <input type="text" id="novaPerkNome" placeholder="Ex.: Olhar Clínico" />
+            </div>
+            <div class="campo">
+              <label for="novaPerkCusto">Custo / Tag</label>
+              <input type="text" id="novaPerkCusto" placeholder="Ex.: 15 pts ou Livre" />
+            </div>
+            <div class="campo" style="grid-column: span 2;">
+              <label for="novaPerkDesc">Efeito / Descrição</label>
+              <input type="text" id="novaPerkDesc" placeholder="Descreva o benefício mecânico ou narrativo" />
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <button type="button" id="btnAddPerk">+ Adicionar Perk</button>
+          </div>
+        </section>
+      </div>
+
+      <div id="aba-combate" class="painel-aba">
+        <section class="bloco">
+          <div class="bloco-titulo">Combate &amp; Armas</div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Arma / Ataque</th>
+                  <th>Perícia / Tipo</th>
+                  <th>Chance (%)</th>
+                  <th>Dano</th>
+                  <th>Alcance / Notas</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="corpoTabelaArmas"></tbody>
+            </table>
+          </div>
+          <button type="button" id="btnAddArma">+ Adicionar Arma / Ataque</button>
+        </section>
+      </div>
+
+      <div id="aba-anotacoes" class="painel-aba">
+        <section class="bloco">
+          <div class="bloco-titulo">Anotações &amp; Dossiê</div>
+          <div class="grid-cabecalho">
+            <div class="campo">
+              <label for="anotPistas">Pistas &amp; Evidências</label>
+              <textarea id="anotPistas" placeholder="Registre indícios, documentos, locais e detalhes do caso..."></textarea>
+            </div>
+            <div class="campo">
+              <label for="anotContatos">Aliados, Contatos &amp; Antecedentes</label>
+              <textarea id="anotContatos" placeholder="Pessoas-chave, histórico e notas pessoais..."></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="aba-animais" class="painel-aba">
+        <section class="bloco">
+          <div class="bloco-titulo">
+            <span>Animais &amp; Companheiros</span>
+            <button type="button" class="primario" id="btnAddAnimal">+ Adicionar Animal</button>
+          </div>
+          <p style="font-size:0.82rem; color:var(--tinta-suave); margin-bottom:12px;">
+            Cada companheiro funciona como uma mini-ficha independente (sem atributo de Inteligência), com cálculo automático de PV, Esquiva, MOV, DB de animais e Sinergia Animal sincronizada.
+          </p>
+          <div id="listaAnimais"></div>
+        </section>
+      </div>
+
+      <div class="rodape-nota">
+        Salvamento automático ativo neste navegador (localStorage). Use Exportar JSON para fazer backup ou transferir a ficha.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "ficha_investigador_simples_v4";
+
+      const PERICIAS_BASE = [
+        { id: "armas_pistola", nome: "Armas de Fogo (Pistola)", base: 20 },
+        { id: "armas_rifle", nome: "Armas de Fogo (Rifle)", base: 25 },
+        { id: "lutar_brigar", nome: "Lutar (Brigar)", base: 25 },
+        { id: "esquivar", nome: "Esquivar (1/2 DES)", base: 0, isEsquiva: true },
+        { id: "encontrar", nome: "Encontrar", base: 25 },
+        { id: "escutar", nome: "Escutar", base: 20 },
+        { id: "furtividade", nome: "Furtividade", base: 20 },
+        { id: "rastrear", nome: "Rastrear", base: 10 },
+        { id: "primeiros_socorros", nome: "Primeiros Socorros", base: 30 },
+        { id: "medicina", nome: "Medicina", base: 1 },
+        { id: "labia", nome: "Lábia", base: 5 },
+        { id: "persuasao", nome: "Persuasão", base: 10 },
+        { id: "intimidacao", nome: "Intimidação", base: 15 },
+        { id: "psicologia", nome: "Psicologia", base: 10 },
+        { id: "usar_biblioteca", nome: "Usar Biblioteca", base: 20 },
+        { id: "historia", nome: "História", base: 5 },
+        { id: "consertos_mecanicos", nome: "Consertos Mecânicos", base: 10 },
+        { id: "consertos_eletricos", nome: "Consertos Elétricos", base: 10 },
+        { id: "dirigir_auto", nome: "Dirigir Automóvel", base: 20 },
+        { id: "sinergia_animal", nome: "Sinergia Animal", base: 10, isSinergia: true }
+      ];
+
+      const PERKS_PADRAO = [
+        {
+          id: "perk_sangue_frio",
+          nome: "Sangue Frio em Cena",
+          custo: "15 pts",
+          desc: "Mantém a calma sob pressão imediata e reduz penalidades de tensão em situações críticas."
+        },
+        {
+          id: "perk_olhar_atento",
+          nome: "Olhar de Investigador",
+          custo: "15 pts",
+          desc: "Nota detalhes fora do lugar em cenas, documentos ou expressões com mais facilidade."
+        },
+        {
+          id: "perk_reflexo_rapido",
+          nome: "Reflexo de Reação",
+          custo: "20 pts",
+          desc: "Melhora a prontidão para reagir a emboscadas e ataques inesperados."
+        },
+        {
+          id: "perk_mao_firme",
+          nome: "Mão Firme",
+          custo: "20 pts",
+          desc: "Aumenta a precisão e o controle em manobras delicadas ou disparos sob estresse."
+        },
+        {
+          id: "perk_estomago_forte",
+          nome: "Estômago de Aço",
+          custo: "10 pts",
+          desc: "Suporta cenas pesadas, sangue e ambientes degradados sem perder o foco imediato."
+        },
+        {
+          id: "perk_contato_rua",
+          nome: "Rede de Contatos",
+          custo: "15 pts",
+          desc: "Possui informantes e conhecidos úteis para levantar rumores, acesso ou favores."
+        }
+      ];
+
+      const PORTES_ANIMAL = {
+        pequeno: {
+          label: "Porte Pequeno (30 pts)",
+          custo: 30,
+          forBase: 15,
+          conBase: 35,
+          tamBase: 15,
+          desBase: 70,
+          podBase: 30,
+          apaBase: 40,
+          movBase: 8
+        },
+        medio: {
+          label: "Porte Médio (50 pts)",
+          custo: 50,
+          forBase: 55,
+          conBase: 55,
+          tamBase: 35,
+          desBase: 65,
+          podBase: 45,
+          apaBase: 50,
+          movBase: 10
+        },
+        grande: {
+          label: "Porte Grande (70 pts)",
+          custo: 70,
+          forBase: 90,
+          conBase: 80,
+          tamBase: 95,
+          desBase: 45,
+          podBase: 50,
+          apaBase: 55,
+          movBase: 12
+        }
+      };
+
+      function estadoInicial() {
+        const skills = {};
+        PERICIAS_BASE.forEach((p) => {
+          skills[p.id] = { marcada: false, bonus: 0 };
+        });
+
+        return {
+          foto: "",
+          identidade: {
+            nome: "",
+            ocupacao: "",
+            idade: 30,
+            residencia: "",
+            dinheiro: "",
+            pontosLibertos: 0
+          },
+          atributos: {
+            for: 50,
+            con: 50,
+            tam: 50,
+            des: 50,
+            apa: 50,
+            int: 50,
+            pod: 50,
+            edu: 50,
+            sor: 50
+          },
+          status: {
+            pvAtual: 10,
+            pvBonus: 0,
+            sanAtual: 50,
+            sanBonus: 0,
+            peAtual: 10,
+            peBonus: 0
+          },
+          skills,
+          perksAtivas: [],
+          perksCustom: [],
+          armas: [
+            {
+              nome: "Revólver / Pistola",
+              pericia: "Armas de Fogo (Pistola)",
+              chance: 20,
+              dano: "1D10",
+              notas: "Curto alcance"
+            }
+          ],
+          anotacoes: {
+            pistas: "",
+            contatos: ""
+          },
+          animais: []
+        };
+      }
+
+      let estado = carregarEstado();
+
+      function carregarEstado() {
+        try {
+          const bruto = localStorage.getItem(STORAGE_KEY);
+          if (!bruto) return estadoInicial();
+          const parsed = JSON.parse(bruto);
+          const base = estadoInicial();
+          return {
+            ...base,
+            ...parsed,
+            identidade: { ...base.identidade, ...(parsed.identidade || {}) },
+            atributos: { ...base.atributos, ...(parsed.atributos || {}) },
+            status: { ...base.status, ...(parsed.status || {}) },
+            skills: { ...base.skills, ...(parsed.skills || {}) },
+            anotacoes: { ...base.anotacoes, ...(parsed.anotacoes || {}) },
+            perksAtivas: Array.isArray(parsed.perksAtivas) ? parsed.perksAtivas : [],
+            perksCustom: Array.isArray(parsed.perksCustom) ? parsed.perksCustom : [],
+            armas: Array.isArray(parsed.armas) ? parsed.armas : base.armas,
+            animais: Array.isArray(parsed.animais) ? parsed.animais : []
+          };
+        } catch (err) {
+          return estadoInicial();
+        }
+      }
+
+      function salvarEstado() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+        } catch (err) {
+          // Ignora erro de quota
+        }
+      }
+
+      function renderFoto() {
+        const frame = document.getElementById("fotoPreview");
+        if (estado.foto) {
+          frame.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = estado.foto;
+          img.alt = "Retrato do Investigador";
+          frame.appendChild(img);
+        } else {
+          frame.innerHTML = "<span>Sem retrato<br/>anexado</span>";
+        }
+      }
+
+      function calcularDbAnimal(somaForTam) {
+        if (somaForTam <= 64) return "-2";
+        if (somaForTam <= 84) return "-1";
+        if (somaForTam <= 128) return "0";
+        if (somaForTam <= 168) return "+1D4";
+        return "+1D6";
+      }
+
+      function calcularDbHumano(somaForTam) {
+        if (somaForTam <= 64) return { db: "-2", corpo: "-2" };
+        if (somaForTam <= 84) return { db: "-1", corpo: "-1" };
+        if (somaForTam <= 124) return { db: "0", corpo: "0" };
+        if (somaForTam <= 164) return { db: "+1D4", corpo: "+1" };
+        if (somaForTam <= 204) return { db: "+1D6", corpo: "+2" };
+        const extra = Math.floor((somaForTam - 205) / 20) + 1;
+        return { db: "+" + extra + "D6", corpo: "+" + (extra + 1) };
+      }
+
+      function rolarDado(faces) {
+        return Math.floor(Math.random() * faces) + 1;
+      }
+
+      function rolarAtributosPorPorte(porteKey) {
+        if (porteKey === "pequeno") {
+          return {
+            for: rolarDado(6) * 5,
+            con: (rolarDado(6) + rolarDado(6)) * 5,
+            tam: rolarDado(6) * 5,
+            des: (rolarDado(6) + rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5,
+            pod: (rolarDado(6) + rolarDado(6)) * 5,
+            apa: (rolarDado(6) + rolarDado(6)) * 5
+          };
+        }
+        if (porteKey === "grande") {
+          return {
+            for: (rolarDado(6) + rolarDado(6) + rolarDado(6) + rolarDado(6) + 6) * 5,
+            con: (rolarDado(6) + rolarDado(6) + rolarDado(6) + 6) * 5,
+            tam: (rolarDado(6) + rolarDado(6) + rolarDado(6) + rolarDado(6) + 6) * 5,
+            des: (rolarDado(6) + rolarDado(6)) * 5,
+            pod: (rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5,
+            apa: (rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5
+          };
+        }
+        return {
+          for: (rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5,
+          con: (rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5,
+          tam: (rolarDado(6) + rolarDado(6)) * 5,
+          des: (rolarDado(6) + rolarDado(6) + rolarDado(6) + 3) * 5,
+          pod: (rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5,
+          apa: (rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5
+        };
+      }
+
+      function sincronizarCabecalhoEAtributos() {
+        renderFoto();
+        document.getElementById("nomeInvestigador").value = estado.identidade.nome;
+        document.getElementById("ocupacao").value = estado.identidade.ocupacao;
+        document.getElementById("idade").value = estado.identidade.idade;
+        document.getElementById("residencia").value = estado.identidade.residencia;
+        document.getElementById("dinheiro").value = estado.identidade.dinheiro;
+        document.getElementById("pontosLibertos").value = estado.identidade.pontosLibertos;
+
+        ["for", "con", "tam", "des", "apa", "int", "pod", "edu", "sor"].forEach((k) => {
+          const val = Number(estado.atributos[k]) || 0;
+          const inp = document.getElementById("attr_" + k);
+          if (inp) inp.value = val;
+          const sub = document.getElementById("sub_" + k);
+          if (sub) {
+            sub.textContent = "Metade: " + Math.floor(val / 2) + " | Quinto: " + Math.floor(val / 5);
+          }
+        });
+
+        document.getElementById("pvAtual").value = estado.status.pvAtual;
+        document.getElementById("pvBonus").value = estado.status.pvBonus;
+        document.getElementById("sanAtual").value = estado.status.sanAtual;
+        document.getElementById("sanBonus").value = estado.status.sanBonus;
+        document.getElementById("peAtual").value = estado.status.peAtual;
+        document.getElementById("peBonus").value = estado.status.peBonus;
+
+        const a = estado.atributos;
+        const pvMax = Math.max(1, Math.floor((Number(a.con) + Number(a.tam)) / 10) + (Number(estado.status.pvBonus) || 0));
+        const sanMax = Math.max(0, Number(a.pod) + (Number(estado.status.sanBonus) || 0));
+        const peMax = Math.max(1, Math.floor(Number(a.pod) / 5) + (Number(estado.status.peBonus) || 0));
+
+        document.getElementById("pvMaxBadge").textContent = "Máx: " + pvMax;
+        document.getElementById("sanMaxBadge").textContent = "Máx: " + sanMax;
+        document.getElementById("peMaxBadge").textContent = "Máx: " + peMax;
+
+        let mov = 8;
+        if (Number(a.des) < Number(a.tam) && Number(a.for) < Number(a.tam)) {
+          mov = 7;
+        } else if (Number(a.des) > Number(a.tam) && Number(a.for) > Number(a.tam)) {
+          mov = 9;
+        }
+        const nadar = Math.max(1, Math.floor(mov / 2));
+        const deriv = calcularDbHumano(Number(a.for) + Number(a.tam));
+        const esquivaBase = Math.floor(Number(a.des) / 2);
+
+        document.getElementById("movValor").textContent = String(mov);
+        document.getElementById("nadarValor").textContent = String(nadar);
+        document.getElementById("dbValor").textContent = deriv.db;
+        document.getElementById("corpoValor").textContent = deriv.corpo;
+        document.getElementById("esquivaValor").textContent = esquivaBase + "%";
+
+        document.getElementById("anotPistas").value = estado.anotacoes.pistas;
+        document.getElementById("anotContatos").value = estado.anotacoes.contatos;
+      }
+
+      function renderPericias() {
+        const container = document.getElementById("listaPericias");
+        const filtro = (document.getElementById("filtroPericia").value || "").trim().toLowerCase();
+        const esquivaBase = Math.floor((Number(estado.atributos.des) || 0) / 2);
+
+        container.innerHTML = "";
+        let totalMarcadas = 0;
+
+        PERICIAS_BASE.forEach((p) => {
+          const itemState = estado.skills[p.id] || { marcada: false, bonus: 0 };
+          if (itemState.marcada) totalMarcadas += 1;
+
+          if (filtro && !p.nome.toLowerCase().includes(filtro)) return;
+
+          const baseEfetiva = p.isEsquiva ? esquivaBase : p.base;
+          const total = baseEfetiva + (Number(itemState.bonus) || 0);
+
+          const row = document.createElement("div");
+          row.className = "pericia-item" + (itemState.marcada ? " marcada" : "");
+
+          const chk = document.createElement("input");
+          chk.type = "checkbox";
+          chk.checked = Boolean(itemState.marcada);
+          chk.title = "Marcar perícia";
+          chk.addEventListener("change", () => {
+            estado.skills[p.id] = { ...itemState, marcada: chk.checked };
+            salvarEstado();
+            renderPericias();
+          });
+
+          const nomeSpan = document.createElement("span");
+          nomeSpan.className = "pericia-nome";
+          nomeSpan.textContent = p.nome;
+          nomeSpan.title = p.nome;
+
+          const baseSpan = document.createElement("span");
+          baseSpan.className = "pericia-base";
+          baseSpan.textContent = "Base " + baseEfetiva;
+
+          const inpBonus = document.createElement("input");
+          inpBonus.type = "number";
+          inpBonus.value = Number(itemState.bonus) || 0;
+          inpBonus.title = "Pontos adicionais";
+          inpBonus.addEventListener("change", () => {
+            const novoBonus = Number(inpBonus.value) || 0;
+            estado.skills[p.id] = { ...itemState, bonus: novoBonus };
+            if (p.isSinergia && estado.animais.length > 0) {
+              estado.animais[0].sinergia = novoBonus;
+            }
+            salvarEstado();
+            renderPericias();
+            if (p.isSinergia) renderAnimais();
+          });
+
+          const totalSpan = document.createElement("span");
+          totalSpan.className = "pericia-total";
+          totalSpan.textContent = total + "%";
+
+          row.appendChild(chk);
+          row.appendChild(nomeSpan);
+          row.appendChild(baseSpan);
+          row.appendChild(inpBonus);
+          row.appendChild(totalSpan);
+          container.appendChild(row);
+        });
+
+        document.getElementById("contadorPericias").textContent = "Marcadas: " + totalMarcadas + " / " + PERICIAS_BASE.length;
+      }
+
+      function renderPerks() {
+        const grid = document.getElementById("gridPerks");
+        grid.innerHTML = "";
+
+        const todas = [...PERKS_PADRAO, ...(estado.perksCustom || [])];
+        todas.forEach((perk) => {
+          const ativa = estado.perksAtivas.includes(perk.id);
+          const card = document.createElement("div");
+          card.className = "perk-card" + (ativa ? " ativa" : "");
+
+          const topo = document.createElement("div");
+          topo.className = "perk-topo";
+
+          const chkLabel = document.createElement("label");
+          chkLabel.style.display = "flex";
+          chkLabel.style.alignItems = "center";
+          chkLabel.style.gap = "6px";
+          chkLabel.style.fontWeight = "bold";
+          chkLabel.style.cursor = "pointer";
+
+          const chk = document.createElement("input");
+          chk.type = "checkbox";
+          chk.checked = ativa;
+          chk.addEventListener("change", () => {
+            if (chk.checked) {
+              if (!estado.perksAtivas.includes(perk.id)) estado.perksAtivas.push(perk.id);
+            } else {
+              estado.perksAtivas = estado.perksAtivas.filter((id) => id !== perk.id);
+            }
+            salvarEstado();
+            renderPerks();
+          });
+
+          const tituloTxt = document.createElement("span");
+          tituloTxt.textContent = perk.nome;
+
+          chkLabel.appendChild(chk);
+          chkLabel.appendChild(tituloTxt);
+
+          const badge = document.createElement("span");
+          badge.className = "perk-custo";
+          badge.textContent = perk.custo || "Livre";
+
+          topo.appendChild(chkLabel);
+          topo.appendChild(badge);
+
+          const descP = document.createElement("p");
+          descP.className = "perk-desc";
+          descP.textContent = perk.desc || "";
+
+          card.appendChild(topo);
+          card.appendChild(descP);
+
+          if (perk.custom) {
+            const btnRem = document.createElement("button");
+            btnRem.type = "button";
+            btnRem.className = "perigo";
+            btnRem.style.alignSelf = "flex-end";
+            btnRem.style.padding = "3px 8px";
+            btnRem.style.fontSize = "0.75rem";
+            btnRem.textContent = "Remover";
+            btnRem.addEventListener("click", () => {
+              estado.perksCustom = (estado.perksCustom || []).filter((p) => p.id !== perk.id);
+              estado.perksAtivas = estado.perksAtivas.filter((id) => id !== perk.id);
+              salvarEstado();
+              renderPerks();
+            });
+            card.appendChild(btnRem);
+          }
+
+          grid.appendChild(card);
+        });
+      }
+
+      function renderArmas() {
+        const tbody = document.getElementById("corpoTabelaArmas");
+        tbody.innerHTML = "";
+
+        estado.armas.forEach((arma, idx) => {
+          const tr = document.createElement("tr");
+
+          const criarCelulaInput = (campo, tipo, valor) => {
+            const td = document.createElement("td");
+            const inp = document.createElement("input");
+            inp.type = tipo;
+            inp.value = valor;
+            inp.addEventListener("change", () => {
+              estado.armas[idx][campo] = tipo === "number" ? Number(inp.value) || 0 : inp.value;
+              salvarEstado();
+            });
+            td.appendChild(inp);
+            return td;
+          };
+
+          tr.appendChild(criarCelulaInput("nome", "text", arma.nome || ""));
+          tr.appendChild(criarCelulaInput("pericia", "text", arma.pericia || ""));
+          tr.appendChild(criarCelulaInput("chance", "number", Number(arma.chance) || 0));
+          tr.appendChild(criarCelulaInput("dano", "text", arma.dano || ""));
+          tr.appendChild(criarCelulaInput("notas", "text", arma.notas || ""));
+
+          const tdAcao = document.createElement("td");
+          const btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.className = "perigo";
+          btnDel.textContent = "X";
+          btnDel.addEventListener("click", () => {
+            estado.armas.splice(idx, 1);
+            salvarEstado();
+            renderArmas();
+          });
+          tdAcao.appendChild(btnDel);
+          tr.appendChild(tdAcao);
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderAnimais() {
+        const container = document.getElementById("listaAnimais");
+        container.innerHTML = "";
+
+        if (!estado.animais.length) {
+          const vazio = document.createElement("p");
+          vazio.style.fontSize = "0.86rem";
+          vazio.style.color = "var(--tinta-suave)";
+          vazio.textContent = "Nenhum animal companheiro adicionado. Clique em + Adicionar Animal para criar uma ficha.";
+          container.appendChild(vazio);
+          return;
+        }
+
+        estado.animais.forEach((animal, idx) => {
+          const porte = PORTES_ANIMAL[animal.porte] || PORTES_ANIMAL.medio;
+          const a = animal.atributos || {
+            for: porte.forBase,
+            con: porte.conBase,
+            tam: porte.tamBase,
+            des: porte.desBase,
+            pod: porte.podBase,
+            apa: porte.apaBase
+          };
+
+          const pvMax = Math.max(1, Math.floor((Number(a.con) + Number(a.tam)) / 10) + 10);
+          const esquiva = Math.floor((Number(a.des) || 0) / 2);
+          const mov = porte.movBase;
+          const db = calcularDbAnimal((Number(a.for) || 0) + (Number(a.tam) || 0));
+          const corpo = calcularDbHumano((Number(a.for) || 0) + (Number(a.tam) || 0)).corpo;
+
+          const card = document.createElement("div");
+          card.className = "animal-card";
+
+          const header = document.createElement("div");
+          header.className = "animal-header";
+
+          const titulo = document.createElement("strong");
+          titulo.textContent = (animal.nome || "Companheiro #" + (idx + 1)) + " — " + porte.label;
+
+          const acoesHeader = document.createElement("div");
+          acoesHeader.style.display = "flex";
+          acoesHeader.style.gap = "6px";
+
+          const btnRolar = document.createElement("button");
+          btnRolar.type = "button";
+          btnRolar.textContent = "Rolar Atributos do Porte";
+          btnRolar.addEventListener("click", () => {
+            estado.animais[idx].atributos = rolarAtributosPorPorte(estado.animais[idx].porte || "medio");
+            salvarEstado();
+            renderAnimais();
+          });
+
+          const btnRemover = document.createElement("button");
+          btnRemover.type = "button";
+          btnRemover.className = "perigo";
+          btnRemover.textContent = "Remover";
+          btnRemover.addEventListener("click", () => {
+            estado.animais.splice(idx, 1);
+            salvarEstado();
+            renderAnimais();
+          });
+
+          acoesHeader.appendChild(btnRolar);
+          acoesHeader.appendChild(btnRemover);
+          header.appendChild(titulo);
+          header.appendChild(acoesHeader);
+          card.appendChild(header);
+
+          const linhaDados = document.createElement("div");
+          linhaDados.className = "grid-cabecalho";
+
+          const campoNome = document.createElement("div");
+          campoNome.className = "campo";
+          const lblNome = document.createElement("label");
+          lblNome.textContent = "Nome";
+          const inpNome = document.createElement("input");
+          inpNome.type = "text";
+          inpNome.value = animal.nome || "";
+          inpNome.placeholder = "Nome do animal";
+          inpNome.addEventListener("change", () => {
+            estado.animais[idx].nome = inpNome.value;
+            salvarEstado();
+            renderAnimais();
+          });
+          campoNome.appendChild(lblNome);
+          campoNome.appendChild(inpNome);
+
+          const campoRaca = document.createElement("div");
+          campoRaca.className = "campo";
+          const lblRaca = document.createElement("label");
+          lblRaca.textContent = "Espécie / Raça";
+          const inpRaca = document.createElement("input");
+          inpRaca.type = "text";
+          inpRaca.value = animal.raca || "";
+          inpRaca.placeholder = "Ex.: Pastor Alemão, Coruja, Cavalo";
+          inpRaca.addEventListener("change", () => {
+            estado.animais[idx].raca = inpRaca.value;
+            salvarEstado();
+          });
+          campoRaca.appendChild(lblRaca);
+          campoRaca.appendChild(inpRaca);
+
+          const campoPorte = document.createElement("div");
+          campoPorte.className = "campo";
+          const lblPorte = document.createElement("label");
+          lblPorte.textContent = "Porte";
+          const selPorte = document.createElement("select");
+          Object.entries(PORTES_ANIMAL).forEach(([chave, info]) => {
+            const opt = document.createElement("option");
+            opt.value = chave;
+            opt.textContent = info.label;
+            if ((animal.porte || "medio") === chave) opt.selected = true;
+            selPorte.appendChild(opt);
+          });
+          selPorte.addEventListener("change", () => {
+            const novoPorte = selPorte.value;
+            const info = PORTES_ANIMAL[novoPorte];
+            estado.animais[idx].porte = novoPorte;
+            estado.animais[idx].atributos = {
+              for: info.forBase,
+              con: info.conBase,
+              tam: info.tamBase,
+              des: info.desBase,
+              pod: info.podBase,
+              apa: info.apaBase
+            };
+            salvarEstado();
+            renderAnimais();
+          });
+          campoPorte.appendChild(lblPorte);
+          campoPorte.appendChild(selPorte);
+
+          const campoSinergia = document.createElement("div");
+          campoSinergia.className = "campo";
+          const lblSinergia = document.createElement("label");
+          lblSinergia.textContent = "Sinergia Animal (Sincronizada)";
+          const inpSinergia = document.createElement("input");
+          inpSinergia.type = "number";
+          const sinergiaAtual =
+            idx === 0
+              ? Number((estado.skills.sinergia_animal && estado.skills.sinergia_animal.bonus) || 0)
+              : Number(animal.sinergia || 0);
+          inpSinergia.value = sinergiaAtual;
+          inpSinergia.addEventListener("change", () => {
+            const v = Number(inpSinergia.value) || 0;
+            estado.animais[idx].sinergia = v;
+            if (idx === 0) {
+              estado.skills.sinergia_animal = {
+                ...(estado.skills.sinergia_animal || { marcada: false }),
+                bonus: v
+              };
+              renderPericias();
+            }
+            salvarEstado();
+            renderAnimais();
+          });
+          campoSinergia.appendChild(lblSinergia);
+          campoSinergia.appendChild(inpSinergia);
+
+          linhaDados.appendChild(campoNome);
+          linhaDados.appendChild(campoRaca);
+          linhaDados.appendChild(campoPorte);
+          linhaDados.appendChild(campoSinergia);
+          card.appendChild(linhaDados);
+
+          const gridAttrs = document.createElement("div");
+          gridAttrs.className = "animal-attrs";
+
+          [
+            { k: "for", label: "FOR" },
+            { k: "con", label: "CON" },
+            { k: "tam", label: "TAM" },
+            { k: "des", label: "DES" },
+            { k: "pod", label: "POD" },
+            { k: "apa", label: "APA" }
+          ].forEach((item) => {
+            const box = document.createElement("div");
+            box.className = "attr-box";
+            const sig = document.createElement("div");
+            sig.className = "sigla";
+            sig.textContent = item.label;
+            const inp = document.createElement("input");
+            inp.type = "number";
+            inp.value = Number(a[item.k]) || 0;
+            inp.addEventListener("change", () => {
+              estado.animais[idx].atributos = {
+                ...a,
+                [item.k]: Number(inp.value) || 0
+              };
+              salvarEstado();
+              renderAnimais();
+            });
+            box.appendChild(sig);
+            box.appendChild(inp);
+            gridAttrs.appendChild(box);
+          });
+          card.appendChild(gridAttrs);
+
+          const statsGrid = document.createElement("div");
+          statsGrid.className = "animal-stats";
+
+          const criarCardDerivado = (rotulo, textoValor) => {
+            const d = document.createElement("div");
+            d.className = "derivado-box";
+            const r = document.createElement("div");
+            r.className = "rotulo";
+            r.textContent = rotulo;
+            const v = document.createElement("div");
+            v.className = "valor";
+            v.textContent = textoValor;
+            d.appendChild(r);
+            d.appendChild(v);
+            return d;
+          };
+
+          statsGrid.appendChild(criarCardDerivado("PV Máx", String(pvMax)));
+          statsGrid.appendChild(criarCardDerivado("Esquiva", esquiva + "%"));
+          statsGrid.appendChild(criarCardDerivado("Movimento", String(mov)));
+          statsGrid.appendChild(criarCardDerivado("DB Animal", db));
+          statsGrid.appendChild(criarCardDerivado("Corpo", corpo));
+          card.appendChild(statsGrid);
+
+          const habTitulo = document.createElement("div");
+          habTitulo.className = "bloco-titulo";
+          habTitulo.style.marginTop = "10px";
+          habTitulo.innerHTML = "<span>Ataques &amp; Habilidades</span>";
+          const btnAddHab = document.createElement("button");
+          btnAddHab.type = "button";
+          btnAddHab.textContent = "+ Ataque / Habilidade";
+          btnAddHab.addEventListener("click", () => {
+            if (!Array.isArray(estado.animais[idx].habilidades)) estado.animais[idx].habilidades = [];
+            estado.animais[idx].habilidades.push({ nome: "", teste: "", efeito: "" });
+            salvarEstado();
+            renderAnimais();
+          });
+          habTitulo.appendChild(btnAddHab);
+          card.appendChild(habTitulo);
+
+          const habs = Array.isArray(animal.habilidades) ? animal.habilidades : [];
+          if (habs.length) {
+            const tab = document.createElement("table");
+            tab.innerHTML = "<thead><tr><th>Nome</th><th>Teste / Valor</th><th>Efeito / Dano</th><th>Ação</th></tr></thead>";
+            const tb = document.createElement("tbody");
+            habs.forEach((h, hIdx) => {
+              const tr = document.createElement("tr");
+              ["nome", "teste", "efeito"].forEach((campo) => {
+                const td = document.createElement("td");
+                const inp = document.createElement("input");
+                inp.type = "text";
+                inp.value = h[campo] || "";
+                inp.addEventListener("change", () => {
+                  estado.animais[idx].habilidades[hIdx][campo] = inp.value;
+                  salvarEstado();
+                });
+                td.appendChild(inp);
+                tr.appendChild(td);
+              });
+              const tdDel = document.createElement("td");
+              const bDel = document.createElement("button");
+              bDel.type = "button";
+              bDel.className = "perigo";
+              bDel.textContent = "X";
+              bDel.addEventListener("click", () => {
+                estado.animais[idx].habilidades.splice(hIdx, 1);
+                salvarEstado();
+                renderAnimais();
+              });
+              tdDel.appendChild(bDel);
+              tr.appendChild(tdDel);
+              tb.appendChild(tr);
+            });
+            tab.appendChild(tb);
+            card.appendChild(tab);
+          }
+
+          const campoEquip = document.createElement("div");
+          campoEquip.className = "campo";
+          campoEquip.style.marginTop = "8px";
+          const lblEquip = document.createElement("label");
+          lblEquip.textContent = "Equipamento do Animal";
+          const txtEquip = document.createElement("textarea");
+          txtEquip.style.minHeight = "62px";
+          txtEquip.value = animal.equipamento || "";
+          txtEquip.placeholder = "Coleira, peitoral, proteção, bolsa de carga...";
+          txtEquip.addEventListener("change", () => {
+            estado.animais[idx].equipamento = txtEquip.value;
+            salvarEstado();
+          });
+          campoEquip.appendChild(lblEquip);
+          campoEquip.appendChild(txtEquip);
+          card.appendChild(campoEquip);
+
+          container.appendChild(card);
+        });
+      }
+
+      function atualizarTudo() {
+        sincronizarCabecalhoEAtributos();
+        renderPericias();
+        renderPerks();
+        renderArmas();
+        renderAnimais();
+      }
+
+      // Eventos de foto
+      document.getElementById("inputFoto").addEventListener("change", (e) => {
+        const arq = e.target.files && e.target.files[0];
+        if (!arq) return;
+        const leitor = new FileReader();
+        leitor.onload = () => {
+          estado.foto = String(leitor.result || "");
+          salvarEstado();
+          renderFoto();
+        };
+        leitor.readAsDataURL(arq);
+        e.target.value = "";
+      });
+
+      document.getElementById("btnRemoverFoto").addEventListener("click", () => {
+        estado.foto = "";
+        salvarEstado();
+        renderFoto();
+      });
+
+      // Eventos de identidade e status
+      [
+        ["nomeInvestigador", "nome", "string"],
+        ["ocupacao", "ocupacao", "string"],
+        ["idade", "idade", "number"],
+        ["residencia", "residencia", "string"],
+        ["dinheiro", "dinheiro", "string"],
+        ["pontosLibertos", "pontosLibertos", "number"]
+      ].forEach(([elId, prop, tipo]) => {
+        document.getElementById(elId).addEventListener("change", (e) => {
+          estado.identidade[prop] = tipo === "number" ? Number(e.target.value) || 0 : e.target.value;
+          salvarEstado();
+          sincronizarCabecalhoEAtributos();
+        });
+      });
+
+      ["for", "con", "tam", "des", "apa", "int", "pod", "edu", "sor"].forEach((k) => {
+        document.getElementById("attr_" + k).addEventListener("change", (e) => {
+          estado.atributos[k] = Number(e.target.value) || 0;
+          salvarEstado();
+          sincronizarCabecalhoEAtributos();
+          renderPericias();
+        });
+      });
+
+      ["pvAtual", "pvBonus", "sanAtual", "sanBonus", "peAtual", "peBonus"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", (e) => {
+          estado.status[id] = Number(e.target.value) || 0;
+          salvarEstado();
+          sincronizarCabecalhoEAtributos();
+        });
+      });
+
+      document.getElementById("anotPistas").addEventListener("change", (e) => {
+        estado.anotacoes.pistas = e.target.value;
+        salvarEstado();
+      });
+
+      document.getElementById("anotContatos").addEventListener("change", (e) => {
+        estado.anotacoes.contatos = e.target.value;
+        salvarEstado();
+      });
+
+      document.getElementById("filtroPericia").addEventListener("input", renderPericias);
+
+      document.getElementById("btnAddPerk").addEventListener("click", () => {
+        const nome = document.getElementById("novaPerkNome").value.trim();
+        const custo = document.getElementById("novaPerkCusto").value.trim() || "Livre";
+        const desc = document.getElementById("novaPerkDesc").value.trim();
+        if (!nome) return;
+        estado.perksCustom.push({
+          id: "custom_" + Date.now(),
+          nome,
+          custo,
+          desc,
+          custom: true
+        });
+        document.getElementById("novaPerkNome").value = "";
+        document.getElementById("novaPerkCusto").value = "";
+        document.getElementById("novaPerkDesc").value = "";
+        salvarEstado();
+        renderPerks();
+      });
+
+      document.getElementById("btnAddArma").addEventListener("click", () => {
+        estado.armas.push({ nome: "", pericia: "", chance: 0, dano: "", notas: "" });
+        salvarEstado();
+        renderArmas();
+      });
+
+      document.getElementById("btnAddAnimal").addEventListener("click", () => {
+        const portePadrao = PORTES_ANIMAL.medio;
+        const sinergiaAtual = Number((estado.skills.sinergia_animal && estado.skills.sinergia_animal.bonus) || 0);
+        estado.animais.push({
+          nome: "",
+          raca: "",
+          porte: "medio",
+          sinergia: sinergiaAtual,
+          atributos: {
+            for: portePadrao.forBase,
+            con: portePadrao.conBase,
+            tam: portePadrao.tamBase,
+            des: portePadrao.desBase,
+            pod: portePadrao.podBase,
+            apa: portePadrao.apaBase
+          },
+          habilidades: [],
+          equipamento: ""
+        });
+        salvarEstado();
+        renderAnimais();
+      });
+
+      document.querySelectorAll(".aba-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const alvo = btn.dataset.aba;
+          document.querySelectorAll(".aba-btn").forEach((b) => b.classList.remove("ativa"));
+          document.querySelectorAll(".painel-aba").forEach((p) => p.classList.remove("ativa"));
+          btn.classList.add("ativa");
+          const painel = document.getElementById("aba-" + alvo);
+          if (painel) painel.classList.add("ativa");
+        });
+      });
+
+      document.getElementById("btnSalvarAgora").addEventListener("click", () => {
+        salvarEstado();
+        const btn = document.getElementById("btnSalvarAgora");
+        const textoAntigo = btn.textContent;
+        btn.textContent = "Salvo!";
+        setTimeout(() => {
+          btn.textContent = textoAntigo;
+        }, 1200);
+      });
+
+      document.getElementById("btnExportarJson").addEventListener("click", () => {
+        const dadosStr = JSON.stringify(estado, null, 2);
+        const blob = new Blob([dadosStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = (estado.identidade.nome || "investigador").toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_ficha.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("inputImportarJson").addEventListener("change", (e) => {
+        const arq = e.target.files && e.target.files[0];
+        if (!arq) return;
+        const leitor = new FileReader();
+        leitor.onload = () => {
+          try {
+            const importado = JSON.parse(String(leitor.result || "{}"));
+            const base = estadoInicial();
+            estado = {
+              ...base,
+              ...importado,
+              identidade: { ...base.identidade, ...(importado.identidade || {}) },
+              atributos: { ...base.atributos, ...(importado.atributos || {}) },
+              status: { ...base.status, ...(importado.status || {}) },
+              skills: { ...base.skills, ...(importado.skills || {}) },
+              anotacoes: { ...base.anotacoes, ...(importado.anotacoes || {}) }
+            };
+            salvarEstado();
+            atualizarTudo();
+          } catch (err) {
+            // Ignora JSON inválido
+          }
+        };
+        leitor.readAsText(arq);
+        e.target.value = "";
+      });
+
+      document.getElementById("btnLimparFicha").addEventListener("click", () => {
+        estado = estadoInicial();
+        salvarEstado();
+        atualizarTudo();
+      });
+
+      atualizarTudo();
+    })();
+  </script>
+</body>
+</html>
+ficha_investigador_simples.html
+Exibindo ficha_investigador_simples.html.
