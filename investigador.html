@@ -3,997 +3,1762 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ficha de Investigador</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            polen: '#f4ebd9',
-            polenDark: '#e9dcc2',
-            polenCard: '#faf4e8',
-            ink: '#2b2a27',
-            inkSoft: '#4f4639',
-            accent: '#6e2c23'
-          },
-          fontFamily: {
-            display: ['Cinzel', 'serif'],
-            sans: ['Inter', 'sans-serif'],
-            mono: ['Roboto Mono', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-
+  <title>Ficha de Investigador — Dossiê de Campo</title>
   <style>
-    /* Estilo de papel antigo / dossiê em tons de pólen */
-    body {
-      background-color: #dfd4be;
-      background-image:
-        radial-gradient(rgba(43, 42, 39, 0.06) 1px, transparent 0),
-        radial-gradient(rgba(43, 42, 39, 0.04) 1px, transparent 0);
-      background-size: 26px 26px;
-      background-position: 0 0, 13px 13px;
-      color: #2b2a27;
-      font-family: 'Inter', sans-serif;
+    :root {
+      --papel: #f2ead8;
+      --papel-escuro: #e3d5b8;
+      --kraft: #cbb790;
+      --tinta: #241c15;
+      --tinta-suave: #5a4b3c;
+      --borda: #8b7355;
+      --vinho: #7a1c1c;
+      --vinho-claro: #a32929;
+      --verde-arquivo: #2f4f38;
+      --sombra: rgba(36, 28, 21, 0.16);
     }
 
-    .sheet-paper {
-      background-color: #f4ebd9;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.55), transparent 50%),
-        radial-gradient(circle at 85% 90%, rgba(155, 130, 92, 0.14), transparent 58%);
-      box-shadow: 0 14px 36px rgba(34, 28, 20, 0.2), 0 0 0 1px rgba(43, 42, 39, 0.18);
-    }
-
-    .field-input {
-      background: rgba(250, 244, 232, 0.82);
-      border: 1px solid rgba(43, 42, 39, 0.26);
-      color: #2b2a27;
-      border-radius: 0.375rem;
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .field-input:focus {
-      outline: none;
-      background: #fffdf9;
-      border-color: #6e2c23;
-      box-shadow: 0 0 0 2px rgba(110, 44, 35, 0.14);
-    }
-
-    .field-input[readonly] {
-      background: rgba(233, 220, 194, 0.72);
-      cursor: default;
-    }
-
-    /* Remove setas nativas em inputs numéricos compactos */
-    input[type='number'].no-spin::-webkit-inner-spin-button,
-    input[type='number'].no-spin::-webkit-outer-spin-button {
-      -webkit-appearance: none;
+    * {
+      box-sizing: border-box;
       margin: 0;
-    }
-    input[type='number'].no-spin {
-      -moz-appearance: textfield;
+      padding: 0;
     }
 
-    .tab-btn {
+    body {
+      background-color: #1c1713;
+      background-image: radial-gradient(circle at top, #2d241d 0%, #16110e 100%);
+      color: var(--tinta);
+      font-family: "Georgia", "Times New Roman", serif;
+      padding: 20px 12px 60px;
+      line-height: 1.45;
+    }
+
+    .folha {
+      max-width: 1080px;
+      margin: 0 auto;
+      background-color: var(--papel);
+      background-image:
+        linear-gradient(90deg, rgba(139, 115, 85, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(139, 115, 85, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 20% 15%, rgba(255, 250, 238, 0.65), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(168, 140, 98, 0.22), transparent 60%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+      border: 1px solid var(--borda);
+      border-radius: 4px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(139, 115, 85, 0.25);
+      padding: 24px;
+      position: relative;
+    }
+
+    .carimbo-topo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px double var(--borda);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .titulo-dossie h1 {
+      font-size: 1.55rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--tinta);
+    }
+
+    .titulo-dossie p {
+      font-size: 0.85rem;
+      color: var(--tinta-suave);
+      font-style: italic;
+    }
+
+    .selo {
+      border: 2px solid var(--vinho);
+      color: var(--vinho);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      background: rgba(122, 28, 28, 0.05);
+    }
+
+    .barra-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    button, .btn-label {
+      background: var(--papel-escuro);
+      color: var(--tinta);
+      border: 1px solid var(--borda);
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background 0.15s, transform 0.08s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    button:hover, .btn-label:hover {
+      background: var(--kraft);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button.primario {
+      background: var(--vinho);
+      color: #fbf6eb;
+      border-color: #541010;
+    }
+
+    button.primario:hover {
+      background: var(--vinho-claro);
+    }
+
+    button.perigo {
+      background: transparent;
+      color: var(--vinho);
+      border-color: var(--vinho);
+    }
+
+    button.perigo:hover {
+      background: rgba(122, 28, 28, 0.1);
+    }
+
+    .bloco {
+      background: rgba(255, 251, 242, 0.55);
+      border: 1px solid var(--borda);
+      border-radius: 3px;
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px var(--sombra);
+    }
+
+    .bloco-titulo {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--vinho);
+      border-bottom: 1px solid rgba(139, 115, 85, 0.45);
+      padding-bottom: 5px;
+      margin-bottom: 12px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid-cabecalho {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .campo label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--tinta-suave);
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: #fffdf8;
+      border: 1px solid var(--borda);
+      border-radius: 2px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--tinta);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(122, 28, 28, 0.35);
+      border-color: var(--vinho);
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .grid-atributos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 10px;
+    }
+
+    .attr-box {
+      background: var(--papel-escuro);
+      border: 1px solid var(--borda);
+      border-radius: 3px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .attr-box .sigla {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: var(--vinho);
+      letter-spacing: 1px;
+    }
+
+    .attr-box .nome-attr {
+      font-size: 0.7rem;
+      color: var(--tinta-suave);
+      margin-bottom: 4px;
+    }
+
+    .attr-box input {
+      text-align: center;
+      font-weight: bold;
+      font-size: 1rem;
+      padding: 4px;
+    }
+
+    .attr-sub {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      color: var(--tinta-suave);
+    }
+
+    .grid-status {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .status-card {
+      border: 1px solid var(--borda);
+      background: #fffcf5;
+      border-radius: 3px;
+      padding: 10px;
+    }
+
+    .status-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .status-topo strong {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--tinta);
+    }
+
+    .status-topo span.max-badge {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: var(--vinho);
+    }
+
+    .status-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .grid-derivados {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .derivado-box {
+      background: var(--papel-escuro);
+      border: 1px solid var(--borda);
+      padding: 8px 10px;
+      border-radius: 3px;
+    }
+
+    .derivado-box .rotulo {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--tinta-suave);
+      font-weight: bold;
+    }
+
+    .derivado-box .valor {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--tinta);
+      margin-top: 2px;
+    }
+
+    .abas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 2px solid var(--borda);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .aba-btn.ativa {
+      background: var(--vinho);
+      color: #fffaf0;
+      border-color: var(--vinho);
+    }
+
+    .painel-aba {
+      display: none;
+    }
+
+    .painel-aba.ativa {
+      display: block;
+    }
+
+    .pericias-topo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lista-pericias {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 8px;
+    }
+
+    .pericia-item {
+      display: grid;
+      grid-template-columns: 20px 1fr 62px 58px 58px;
+      align-items: center;
+      gap: 6px;
+      background: #fffdf8;
+      border: 1px solid rgba(139, 115, 85, 0.55);
+      padding: 6px 8px;
+      border-radius: 2px;
+      font-size: 0.85rem;
+    }
+
+    .pericia-item.marcada {
+      background: rgba(122, 28, 28, 0.06);
+      border-color: var(--vinho);
+    }
+
+    .pericia-nome {
+      font-weight: bold;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .tab-btn.active {
-      background-color: #2b2a27;
-      color: #f4ebd9;
-      border-color: #2b2a27;
+    .pericia-base {
+      font-size: 0.74rem;
+      color: var(--tinta-suave);
+      text-align: right;
     }
 
-    /* Barra de abas sem corte no celular */
-    .tabs-bar::-webkit-scrollbar {
-      height: 4px;
-    }
-    .tabs-bar::-webkit-scrollbar-thumb {
-      background: #8c7b65;
-      border-radius: 9999px;
+    .pericia-item input[type="number"] {
+      padding: 3px 5px;
+      font-size: 0.82rem;
+      text-align: center;
     }
 
-    /* Impressão / Exportar PDF */
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 10mm;
+    .pericia-total {
+      text-align: center;
+      font-weight: bold;
+      color: var(--vinho);
+      font-size: 0.86rem;
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .perk-card {
+      background: #fffdf8;
+      border: 1px solid var(--borda);
+      border-radius: 3px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .perk-card.ativa {
+      border-color: var(--verde-arquivo);
+      background: rgba(47, 79, 56, 0.07);
+    }
+
+    .perk-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .perk-custo {
+      font-size: 0.75rem;
+      font-weight: bold;
+      background: var(--papel-escuro);
+      padding: 2px 6px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .perk-desc {
+      font-size: 0.8rem;
+      color: var(--tinta-suave);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      background: #fffdf8;
+    }
+
+    th, td {
+      border: 1px solid var(--borda);
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--papel-escuro);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    .animal-card {
+      border: 1.5px solid var(--borda);
+      background: rgba(255, 252, 244, 0.85);
+      border-radius: 4px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .animal-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--borda);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .animal-attrs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .animal-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .rodape-nota {
+      margin-top: 20px;
+      font-size: 0.76rem;
+      color: var(--tinta-suave);
+      text-align: center;
+      border-top: 1px dashed var(--borda);
+      padding-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .folha {
+        padding: 14px;
       }
-      body {
-        background: #f4ebd9 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+      .pericia-item {
+        grid-template-columns: 18px 1fr 54px 52px;
       }
-      .no-print {
-        display: none !important;
-      }
-      .sheet-paper {
-        box-shadow: none !important;
-        border: 1px solid #2b2a27 !important;
-        border-radius: 0 !important;
-      }
-      .tab-panel {
-        display: block !important;
-        page-break-inside: avoid;
-        margin-top: 14px;
-        padding-top: 10px;
-        border-top: 1px dashed rgba(43, 42, 39, 0.35);
+      .pericia-base {
+        display: none;
       }
     }
   </style>
 </head>
-<body class="min-h-screen py-3 px-2 sm:px-4 md:py-7">
+<body>
+  <div class="folha">
+    <div class="carimbo-topo">
+      <div class="titulo-dossie">
+        <h1>Ficha de Investigador</h1>
+        <p>Registro de campo, perícias, habilidades, equipamentos e companheiros animais</p>
+      </div>
+      <div class="selo">Arquivo de Campo</div>
+    </div>
 
-  <!-- Barra Superior de Ações -->
-  <div class="no-print max-w-5xl mx-auto mb-3 flex flex-wrap items-center justify-between gap-2 bg-[#2b2a27] text-[#f4ebd9] px-3 sm:px-4 py-2.5 rounded-lg shadow">
-    <span class="font-display font-bold tracking-wider text-xs sm:text-sm uppercase">Ficha de Investigador</span>
-    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-      <button id="btn-export-json" type="button" class="bg-[#423d35] hover:bg-[#544e44] text-xs px-2.5 sm:px-3 py-1.5 rounded-md font-medium transition">
-        Exportar JSON
-      </button>
-      <label class="cursor-pointer bg-[#423d35] hover:bg-[#544e44] text-xs px-2.5 sm:px-3 py-1.5 rounded-md font-medium transition">
-        <span>Importar JSON</span>
-        <input id="json-import-input" type="file" accept="application/json" class="hidden" />
+    <div class="barra-acoes">
+      <button type="button" class="primario" id="btnSalvarAgora">Salvar Ficha</button>
+      <button type="button" id="btnExportarJson">Exportar JSON</button>
+      <label class="btn-label" for="inputImportarJson">
+        Importar JSON
+        <input type="file" id="inputImportarJson" accept=".json,application/json" style="display:none;" />
       </label>
-      <button id="btn-clear" type="button" class="bg-[#59251e] hover:bg-[#6e2c23] text-xs px-2.5 sm:px-3 py-1.5 rounded-md font-medium transition">
-        Limpar
-      </button>
-      <button id="btn-print" type="button" class="bg-[#d6c29a] hover:bg-[#e4d3b0] text-[#2b2a27] text-xs px-2.5 sm:px-3 py-1.5 rounded-md font-bold transition">
-        Imprimir / PDF
-      </button>
+      <button type="button" class="perigo" id="btnLimparFicha">Limpar Ficha</button>
+    </div>
+
+    <section class="bloco">
+      <div class="bloco-titulo">Identificação & Recursos</div>
+      <div class="grid-cabecalho">
+        <div class="campo">
+          <label for="nomeInvestigador">Nome do Investigador</label>
+          <input type="text" id="nomeInvestigador" placeholder="Ex.: Arthur Pendelton" />
+        </div>
+        <div class="campo">
+          <label for="ocupacao">Ocupação / Papel</label>
+          <input type="text" id="ocupacao" placeholder="Ex.: Detetive Particular, Médico" />
+        </div>
+        <div class="campo">
+          <label for="idade">Idade</label>
+          <input type="number" id="idade" min="1" max="120" value="30" />
+        </div>
+        <div class="campo">
+          <label for="residencia">Local / Base</label>
+          <input type="text" id="residencia" placeholder="Cidade ou base de operações" />
+        </div>
+        <div class="campo">
+          <label for="dinheiro">Dinheiro / Recursos</label>
+          <input type="text" id="dinheiro" placeholder="Ex.: R$ 1.250 / Poupança" />
+        </div>
+        <div class="campo">
+          <label for="pontosLibertos">Pontos Libertos</label>
+          <input type="number" id="pontosLibertos" value="0" />
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <div class="bloco-titulo">Atributos Principais</div>
+      <div class="grid-atributos">
+        <div class="attr-box">
+          <div class="sigla">FOR</div>
+          <div class="nome-attr">Força</div>
+          <input type="number" id="attr_for" min="1" max="200" value="50" />
+          <div class="attr-sub" id="sub_for">Metade: 25 | Quinto: 10</div>
+        </div>
+        <div class="attr-box">
+          <div class="sigla">CON</div>
+          <div class="nome-attr">Constituição</div>
+          <input type="number" id="attr_con" min="1" max="200" value="50" />
+          <div class="attr-sub" id="sub_con">Metade: 25 | Quinto: 10</div>
+        </div>
+        <div class="attr-box">
+          <div class="sigla">TAM</div>
+          <div class="nome-attr">Tamanho</div>
+          <input type="number" id="attr_tam" min="1" max="200" value="50" />
+          <div class="attr-sub" id="sub_tam">Metade: 25 | Quinto: 10</div>
+        </div>
+        <div class="attr-box">
+          <div class="sigla">DES</div>
+          <div class="nome-attr">Destreza</div>
+          <input type="number" id="attr_des" min="1" max="200" value="50" />
+          <div class="attr-sub" id="sub_des">Metade: 25 | Quinto: 10</div>
+        </div>
+        <div class="attr-box">
+          <div class="sigla">APA</div>
+          <div class="nome-attr">Aparência</div>
+          <input type="number" id="attr_apa" min="1" max="200" value="50" />
+          <div class="attr-sub" id="sub_apa">Metade: 25 | Quinto: 10</div>
+        </div>
+        <div class="attr-box">
+          <div class="sigla">INT</div>
+          <div class="nome-attr">Inteligência</div>
+          <input type="number" id="attr_int" min="1" max="200" value="50" />
+          <div class="attr-sub" id="sub_int">Metade: 25 | Quinto: 10</div>
+        </div>
+        <div class="attr-box">
+          <div class="sigla">POD</div>
+          <div class="nome-attr">Poder</div>
+          <input type="number" id="attr_pod" min="1" max="200" value="50" />
+          <div class="attr-sub" id="sub_pod">Metade: 25 | Quinto: 10</div>
+        </div>
+        <div class="attr-box">
+          <div class="sigla">EDU</div>
+          <div class="nome-attr">Educação</div>
+          <input type="number" id="attr_edu" min="1" max="200" value="50" />
+          <div class="attr-sub" id="sub_edu">Metade: 25 | Quinto: 10</div>
+        </div>
+        <div class="attr-box">
+          <div class="sigla">SOR</div>
+          <div class="nome-attr">Sorte</div>
+          <input type="number" id="attr_sor" min="0" max="200" value="50" />
+          <div class="attr-sub" id="sub_sor">Metade: 25 | Quinto: 10</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <div class="bloco-titulo">Condição & Derivados Automáticos</div>
+      <div class="grid-status">
+        <div class="status-card">
+          <div class="status-topo">
+            <strong>Pontos de Vida (PV)</strong>
+            <span class="max-badge" id="pvMaxBadge">Máx: 10</span>
+          </div>
+          <div class="status-inputs">
+            <div class="campo">
+              <label for="pvAtual">PV Atual</label>
+              <input type="number" id="pvAtual" value="10" />
+            </div>
+            <div class="campo">
+              <label for="pvBonus">Bônus / Extra</label>
+              <input type="number" id="pvBonus" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <div class="status-topo">
+            <strong>Sanidade (SAN)</strong>
+            <span class="max-badge" id="sanMaxBadge">Máx: 50</span>
+          </div>
+          <div class="status-inputs">
+            <div class="campo">
+              <label for="sanAtual">SAN Atual</label>
+              <input type="number" id="sanAtual" value="50" />
+            </div>
+            <div class="campo">
+              <label for="sanBonus">Bônus / Extra</label>
+              <input type="number" id="sanBonus" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <div class="status-topo">
+            <strong>Pontos de Esforço (PE)</strong>
+            <span class="max-badge" id="peMaxBadge">Máx: 10</span>
+          </div>
+          <div class="status-inputs">
+            <div class="campo">
+              <label for="peAtual">PE Atual</label>
+              <input type="number" id="peAtual" value="10" />
+            </div>
+            <div class="campo">
+              <label for="peBonus">Bônus / Extra</label>
+              <input type="number" id="peBonus" value="0" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-derivados">
+        <div class="derivado-box">
+          <div class="rotulo">Movimento (MOV)</div>
+          <div class="valor" id="movValor">8</div>
+        </div>
+        <div class="derivado-box">
+          <div class="rotulo">Nadar (Metade MOV)</div>
+          <div class="valor" id="nadarValor">4</div>
+        </div>
+        <div class="derivado-box">
+          <div class="rotulo">Bônus de Dano (DB)</div>
+          <div class="valor" id="dbValor">0</div>
+        </div>
+        <div class="derivado-box">
+          <div class="rotulo">Corpo</div>
+          <div class="valor" id="corpoValor">0</div>
+        </div>
+        <div class="derivado-box">
+          <div class="rotulo">Esquiva Base</div>
+          <div class="valor" id="esquivaValor">25%</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="abas" role="tablist">
+      <button type="button" class="aba-btn ativa" data-aba="pericias">Perícias</button>
+      <button type="button" class="aba-btn" data-aba="perks">Perks</button>
+      <button type="button" class="aba-btn" data-aba="combate">Combate & Armas</button>
+      <button type="button" class="aba-btn" data-aba="anotacoes">Anotações & Dossiê</button>
+      <button type="button" class="aba-btn" data-aba="animais">Animais & Companheiros</button>
+    </div>
+
+    <div id="aba-pericias" class="painel-aba ativa">
+      <section class="bloco">
+        <div class="bloco-titulo">
+          <span>Perícias de Investigação e Campo</span>
+          <span id="contadorPericias" style="font-size:0.78rem; color:var(--tinta-suave);"></span>
+        </div>
+        <div class="pericias-topo">
+          <p style="font-size:0.82rem; color:var(--tinta-suave);">
+            Marque as perícias treinadas e ajuste os pontos investidos. Natação usa metade do MOV quando você sabe nadar.
+          </p>
+          <input type="text" id="filtroPericia" placeholder="Buscar perícia..." style="max-width:240px;" />
+        </div>
+        <div class="lista-pericias" id="listaPericias"></div>
+      </section>
+    </div>
+
+    <div id="aba-perks" class="painel-aba">
+      <section class="bloco">
+        <div class="bloco-titulo">Perks de Investigador (Sem Ocultismo)</div>
+        <div class="perks-grid" id="gridPerks"></div>
+
+        <div class="bloco-titulo" style="margin-top:14px;">Adicionar Perk Personalizada</div>
+        <div class="grid-cabecalho">
+          <div class="campo">
+            <label for="novaPerkNome">Nome da Perk</label>
+            <input type="text" id="novaPerkNome" placeholder="Ex.: Olhar Clínico" />
+          </div>
+          <div class="campo">
+            <label for="novaPerkCusto">Custo / Tag</label>
+            <input type="text" id="novaPerkCusto" placeholder="Ex.: 15 pts ou Livre" />
+          </div>
+          <div class="campo" style="grid-column: span 2;">
+            <label for="novaPerkDesc">Efeito / Descrição</label>
+            <input type="text" id="novaPerkDesc" placeholder="Descreva o benefício mecânico ou narrativo" />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <button type="button" id="btnAddPerk">+ Adicionar Perk</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="aba-combate" class="painel-aba">
+      <section class="bloco">
+        <div class="bloco-titulo">Combate & Armas</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Arma / Ataque</th>
+                <th>Perícia / Tipo</th>
+                <th>Chance (%)</th>
+                <th>Dano</th>
+                <th>Alcance / Notas</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="corpoTabelaArmas"></tbody>
+          </table>
+        </div>
+        <button type="button" id="btnAddArma">+ Adicionar Arma / Ataque</button>
+      </section>
+    </div>
+
+    <div id="aba-anotacoes" class="painel-aba">
+      <section class="bloco">
+        <div class="bloco-titulo">Anotações & Dossiê</div>
+        <div class="grid-cabecalho">
+          <div class="campo">
+            <label for="anotPistas">Pistas & Evidências</label>
+            <textarea id="anotPistas" placeholder="Registre indícios, documentos, locais e detalhes do caso..."></textarea>
+          </div>
+          <div class="campo">
+            <label for="anotContatos">Aliados, Contatos & Antecedentes</label>
+            <textarea id="anotContatos" placeholder="Pessoas-chave, histórico e notas pessoais..."></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="aba-animais" class="painel-aba">
+      <section class="bloco">
+        <div class="bloco-titulo">
+          <span>Animais & Companheiros</span>
+          <button type="button" class="primario" id="btnAddAnimal">+ Adicionar Animal</button>
+        </div>
+        <p style="font-size:0.82rem; color:var(--tinta-suave); margin-bottom:12px;">
+          Cada companheiro funciona como uma mini-ficha independente (sem atributo de Inteligência), com cálculo automático de PV, Esquiva, MOV, DB de animais e Sinergia Animal sincronizada.
+        </p>
+        <div id="listaAnimais"></div>
+      </section>
+    </div>
+
+    <div class="rodape-nota">
+      Salvamento automático ativo neste navegador (localStorage). Use Exportar JSON para fazer backup ou transferir a ficha.
     </div>
   </div>
-
-  <!-- Caixa de Mensagem (sem alert) -->
-  <div id="status-toast" class="no-print fixed bottom-4 right-4 z-50 hidden bg-[#2b2a27] text-[#f4ebd9] border border-[#d6c29a]/40 px-4 py-2 rounded-lg shadow-lg text-xs sm:text-sm font-medium"></div>
-
-  <!-- Modal de Confirmação (sem confirm) -->
-  <div id="confirm-dialog" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
-    <div class="bg-[#f4ebd9] border-2 border-[#2b2a27] rounded-xl max-w-sm w-full p-5 shadow-2xl">
-      <h3 class="font-display font-bold text-base text-[#2b2a27] mb-1.5">Limpar Ficha</h3>
-      <p class="text-xs sm:text-sm text-[#4f4639] mb-4">Deseja apagar todos os dados salvos desta ficha e voltar aos valores iniciais?</p>
-      <div class="flex justify-end gap-2">
-        <button id="confirm-cancel-btn" type="button" class="px-3 py-1.5 rounded-md border border-[#2b2a27]/35 text-xs font-semibold hover:bg-[#e9dcc2]">Cancelar</button>
-        <button id="confirm-ok-btn" type="button" class="px-3 py-1.5 rounded-md bg-[#6e2c23] text-[#f4ebd9] text-xs font-semibold hover:bg-[#54211a]">Limpar Tudo</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Folha Principal -->
-  <main class="sheet-paper max-w-5xl mx-auto rounded-xl p-3 sm:p-6 md:p-7 border border-[#2b2a27]/25">
-
-    <!-- Cabeçalho e Dados Básicos -->
-    <header class="border-b-2 border-[#2b2a27]/80 pb-4 mb-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 mb-3">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6e2c23] block">Registro de Campo</span>
-          <h1 class="font-display text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide text-[#2b2a27]">
-            Ficha de Investigador
-          </h1>
-        </div>
-        <span class="text-[11px] font-mono text-[#4f4639]">Salvamento automático ativo</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3">
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Nome do Personagem</label>
-          <input data-field="nome" type="text" placeholder="Ex: Rafael Costa" class="field-input w-full px-2.5 py-1.5 text-sm font-medium" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Jogador(a)</label>
-          <input data-field="jogador" type="text" placeholder="Seu nome" class="field-input w-full px-2.5 py-1.5 text-sm" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Ocupação</label>
-          <input data-field="ocupacao" type="text" placeholder="Detetive / Perito" class="field-input w-full px-2.5 py-1.5 text-sm" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Idade</label>
-          <input data-field="idade" type="number" min="15" max="100" placeholder="30" class="field-input w-full px-2.5 py-1.5 text-sm font-mono" />
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#6e2c23] mb-1">Experiência</label>
-          <select id="select-experiencia" data-field="experiencia" class="field-input w-full px-2.5 py-1.5 text-sm font-semibold">
-            <option value="novato">Novato (+10 PV)</option>
-            <option value="veterano">Veterano (+20 PV)</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#6e2c23] mb-1">Função / Papel</label>
-          <select id="select-funcao" data-field="funcao" class="field-input w-full px-2.5 py-1.5 text-sm font-semibold">
-            <!-- Preenchido via JS -->
-          </select>
-        </div>
-      </div>
-
-      <p id="funcao-resumo" class="mt-2.5 text-xs bg-[#faf4e8]/90 border-l-4 border-[#6e2c23] px-3 py-1.5 rounded-r text-[#3f382e]"></p>
-    </header>
-
-    <!-- Atributos Principais -->
-    <section class="mb-5">
-      <div class="flex items-center justify-between mb-2">
-        <h2 class="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-[#2b2a27]">Atributos</h2>
-        <span class="text-[10px] text-[#4f4639]">Metade (½) e Quinto (⅕) automáticos</span>
-      </div>
-      <div id="attributes-grid" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2"></div>
-    </section>
-
-    <!-- Recursos Derivados (PV, SAN, PE, SORTE) -->
-    <section class="mb-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-      <!-- PV -->
-      <div class="bg-[#faf4e8]/90 border border-[#2b2a27]/25 rounded-lg p-3">
-        <div class="flex items-center justify-between gap-1 mb-1">
-          <span class="font-display text-xs font-bold uppercase text-[#6e2c23]">PV (Vida)</span>
-          <span id="pv-exp-tag" class="text-[10px] font-mono font-bold bg-[#efe3cb] text-[#6e2c23] px-1.5 py-0.5 rounded">+10 Novato</span>
-        </div>
-        <div class="flex items-center justify-between gap-2 my-1.5">
-          <button type="button" data-adjust="pv" data-delta="-1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">-</button>
-          <div class="text-center font-mono">
-            <span id="pv-atual-val" class="text-xl font-bold text-[#2b2a27]">20</span>
-            <span class="text-sm text-[#5c5040]"> / </span>
-            <span id="pv-max-val" class="text-base font-bold text-[#6e2c23]">20</span>
-          </div>
-          <button type="button" data-adjust="pv" data-delta="1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">+</button>
-        </div>
-        <div class="flex items-center justify-between text-[11px] text-[#4f4639] pt-1 border-t border-[#2b2a27]/10">
-          <label class="flex items-center gap-1">
-            <span>Bônus manual:</span>
-            <input id="pv-bonus-input" data-field="pvBonus" type="number" class="field-input no-spin w-12 text-center font-mono text-xs py-0.5" value="0" />
-          </label>
-          <button type="button" data-restore="pv" class="no-print text-[10px] font-bold text-[#6e2c23] hover:underline">Cheio</button>
-        </div>
-      </div>
-
-      <!-- SAN -->
-      <div class="bg-[#faf4e8]/90 border border-[#2b2a27]/25 rounded-lg p-3 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-display text-xs font-bold uppercase text-[#2b2a27]">SAN (Sanidade)</span>
-            <span class="text-[10px] font-mono text-[#4f4639]">Inicial: <strong id="san-max-val">50</strong></span>
-          </div>
-          <div class="flex items-center justify-between gap-2 my-1.5">
-            <button type="button" data-adjust="san" data-delta="-1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">-</button>
-            <div class="text-center font-mono">
-              <span id="san-atual-val" class="text-xl font-bold text-[#2b2a27]">50</span>
-              <span class="text-sm text-[#5c5040]"> / </span>
-              <span id="san-max-ref" class="text-base font-bold text-[#4f4639]">50</span>
-            </div>
-            <button type="button" data-adjust="san" data-delta="1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">+</button>
-          </div>
-        </div>
-        <div class="flex items-center justify-between text-[10px] text-[#5c5040] pt-1 border-t border-[#2b2a27]/10">
-          <span>Base = POD</span>
-          <button type="button" data-restore="san" class="no-print font-bold text-[#6e2c23] hover:underline">Cheio</button>
-        </div>
-      </div>
-
-      <!-- PE -->
-      <div class="bg-[#faf4e8]/90 border border-[#2b2a27]/25 rounded-lg p-3 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-display text-xs font-bold uppercase text-[#2b2a27]">PE (Esforço)</span>
-            <span class="text-[10px] font-mono text-[#4f4639]">Máx: <strong id="pe-max-val">10</strong></span>
-          </div>
-          <div class="flex items-center justify-between gap-2 my-1.5">
-            <button type="button" data-adjust="pe" data-delta="-1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">-</button>
-            <div class="text-center font-mono">
-              <span id="pe-atual-val" class="text-xl font-bold text-[#2b2a27]">10</span>
-              <span class="text-sm text-[#5c5040]"> / </span>
-              <span id="pe-max-ref" class="text-base font-bold text-[#4f4639]">10</span>
-            </div>
-            <button type="button" data-adjust="pe" data-delta="1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">+</button>
-          </div>
-        </div>
-        <div class="flex items-center justify-between text-[10px] text-[#5c5040] pt-1 border-t border-[#2b2a27]/10">
-          <span>⌊(CON + INT) ÷ 10⌋</span>
-          <button type="button" data-restore="pe" class="no-print font-bold text-[#6e2c23] hover:underline">Cheio</button>
-        </div>
-      </div>
-
-      <!-- SORTE -->
-      <div class="bg-[#faf4e8]/90 border border-[#2b2a27]/25 rounded-lg p-3 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-display text-xs font-bold uppercase text-[#2b2a27]">Sorte</span>
-            <span class="text-[10px] font-mono text-[#4f4639]">Máx: <strong id="sorte-max-val">50</strong></span>
-          </div>
-          <div class="flex items-center justify-between gap-2 my-1.5">
-            <button type="button" data-adjust="sorte" data-delta="-1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">-</button>
-            <div class="text-center font-mono">
-              <span id="sorte-atual-val" class="text-xl font-bold text-[#2b2a27]">50</span>
-              <span class="text-sm text-[#5c5040]"> / </span>
-              <span id="sorte-max-ref" class="text-base font-bold text-[#4f4639]">50</span>
-            </div>
-            <button type="button" data-adjust="sorte" data-delta="1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">+</button>
-          </div>
-        </div>
-        <div class="flex items-center justify-between text-[10px] text-[#5c5040] pt-1 border-t border-[#2b2a27]/10">
-          <span>Reserva própria</span>
-          <button type="button" data-restore="sorte" class="no-print font-bold text-[#6e2c23] hover:underline">Cheio</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Movimento, Dano de Bônus, Corpo e Esquiva -->
-    <section class="mb-5 bg-[#efe3cb]/85 border border-[#2b2a27]/30 rounded-lg p-3">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-        <div class="lg:col-span-5 grid grid-cols-3 gap-2 text-center">
-          <div class="bg-[#faf4e8] border border-[#2b2a27]/20 rounded p-2">
-            <span class="block text-[10px] font-display font-bold uppercase text-[#4f4639]">MOV</span>
-            <strong id="mov-val" class="font-mono text-lg text-[#2b2a27]">8</strong>
-          </div>
-          <div class="bg-[#faf4e8] border border-[#2b2a27]/20 rounded p-2">
-            <span class="block text-[10px] font-display font-bold uppercase text-[#4f4639]">DB</span>
-            <strong id="db-val" class="font-mono text-lg text-[#2b2a27]">0</strong>
-          </div>
-          <div class="bg-[#faf4e8] border border-[#2b2a27]/20 rounded p-2">
-            <span class="block text-[10px] font-display font-bold uppercase text-[#4f4639]">Corpo</span>
-            <strong id="corpo-val" class="font-mono text-lg text-[#2b2a27]">0</strong>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 lg:border-l border-[#2b2a27]/20 lg:pl-4">
-          <div>
-            <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[#6e2c23]">Esquiva</h3>
-            <p class="text-[10px] text-[#4f4639]">⌊DES ÷ 2⌋ + Bônus Função + Manual</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
-            <div class="text-center">
-              <span class="block text-[9px] font-sans uppercase text-[#5c5040]">Base</span>
-              <input id="esq-base-input" type="number" readonly class="field-input w-12 text-center py-1 font-bold" value="25" />
-            </div>
-            <span class="font-bold">+</span>
-            <div class="text-center">
-              <span class="block text-[9px] font-sans uppercase text-[#5c5040]">Função</span>
-              <input id="esq-func-input" type="number" readonly class="field-input w-12 text-center py-1 font-bold" value="0" />
-            </div>
-            <span class="font-bold">+</span>
-            <div class="text-center">
-              <span class="block text-[9px] font-sans uppercase text-[#6e2c23] font-bold">Manual</span>
-              <input id="esq-manual-input" data-field="esquivaManual" type="number" class="field-input no-spin w-12 text-center py-1 font-bold border-[#6e2c23]/50" value="0" />
-            </div>
-            <span class="font-bold">=</span>
-            <div class="text-center bg-[#2b2a27] text-[#f4ebd9] rounded px-2.5 py-1">
-              <span class="block text-[9px] font-sans uppercase text-[#d6c29a]">Total (½ / ⅕)</span>
-              <strong id="esq-total-val" class="text-sm">25%</strong>
-              <span id="esq-frac-val" class="text-[10px] text-[#d6c29a] ml-1">(12 / 5)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Apenas 3 Abas Simples -->
-    <nav class="no-print tabs-bar flex flex-nowrap overflow-x-auto gap-1.5 border-b border-[#2b2a27]/30 pb-2 mb-4">
-      <button type="button" data-tab="tab-pericias" class="tab-btn active px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md border border-[#2b2a27]/25 bg-[#e9dcc2]">
-        Perícias
-      </button>
-      <button type="button" data-tab="tab-combate" class="tab-btn px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md border border-[#2b2a27]/25 bg-[#e9dcc2]">
-        Combate
-      </button>
-      <button type="button" data-tab="tab-anotacoes" class="tab-btn px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md border border-[#2b2a27]/25 bg-[#e9dcc2]">
-        Anotações
-      </button>
-    </nav>
-
-    <!-- ABA 1: PERÍCIAS -->
-    <section id="tab-pericias" class="tab-panel">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-        <div>
-          <h2 class="font-display text-sm sm:text-base font-bold uppercase text-[#2b2a27]">Perícias</h2>
-          <p class="text-[11px] text-[#4f4639]">Treinado • Base • Bônus da Função • Ponto Manual • Total (½ / ⅕)</p>
-        </div>
-        <input id="skill-filter" type="text" placeholder="Filtrar perícia..." class="no-print field-input px-3 py-1.5 text-xs sm:w-52" />
-      </div>
-      <div id="skills-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
-    </section>
-
-    <!-- ABA 2: COMBATE -->
-    <section id="tab-combate" class="tab-panel hidden">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="font-display text-sm sm:text-base font-bold uppercase text-[#2b2a27]">Armas & Proteção</h2>
-        <button id="btn-add-weapon" type="button" class="no-print text-xs bg-[#2b2a27] text-[#f4ebd9] px-3 py-1.5 rounded-md font-semibold hover:bg-[#423d35] transition">
-          + Adicionar Arma
-        </button>
-      </div>
-
-      <div class="overflow-x-auto mb-4">
-        <table class="w-full text-xs border-collapse bg-[#faf4e8]/90 rounded-lg overflow-hidden">
-          <thead>
-            <tr class="bg-[#2b2a27] text-[#f4ebd9] font-display uppercase tracking-wider text-[10px]">
-              <th class="p-2 text-left">Arma</th>
-              <th class="p-2 text-center">Perícia %</th>
-              <th class="p-2 text-center">Reg / Dif / Ext</th>
-              <th class="p-2 text-center">Dano</th>
-              <th class="p-2 text-center">Alcance</th>
-              <th class="p-2 text-center">Munição</th>
-              <th class="no-print p-2"></th>
-            </tr>
-          </thead>
-          <tbody id="weapons-tbody"></tbody>
-        </table>
-      </div>
-
-      <div class="bg-[#faf4e8]/90 border border-[#2b2a27]/25 rounded-lg p-3">
-        <h3 class="font-display text-xs font-bold uppercase text-[#6e2c23] mb-2">Proteção / Equipamento Tático</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div class="sm:col-span-2">
-            <label class="block text-[10px] font-bold uppercase text-[#4f4639] mb-1">Colete / Proteção</label>
-            <input data-field="protecaoNome" type="text" placeholder="Ex: Colete Balístico Leve" class="field-input w-full px-2.5 py-1.5 text-xs" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-[#4f4639] mb-1">Armadura</label>
-            <input data-field="armadura" type="number" class="field-input no-spin w-full px-2.5 py-1.5 text-xs font-mono text-center" value="0" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABA 3: ANOTAÇÕES -->
-    <section id="tab-anotacoes" class="tab-panel hidden">
-      <h2 class="font-display text-sm sm:text-base font-bold uppercase text-[#2b2a27] mb-3">Anotações & Equipamentos</h2>
-
-      <div class="mb-3">
-        <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Diário / Pistas / Caso</label>
-        <textarea data-field="anotacoesCaso" rows="5" placeholder="Registre pistas, depoimentos, locais e lembretes..." class="field-input w-full p-2.5 text-xs sm:text-sm leading-relaxed"></textarea>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Equipamentos & Itens</label>
-          <textarea data-field="equipamentos" rows="4" placeholder="Lanterna, algemas, kit de primeiros socorros, documentos..." class="field-input w-full p-2.5 text-xs leading-relaxed"></textarea>
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Histórico & Contatos</label>
-          <textarea data-field="historico" rows="4" placeholder="Origem, aliados, contatos importantes ou traços pessoais..." class="field-input w-full p-2.5 text-xs leading-relaxed"></textarea>
-        </div>
-      </div>
-
-      <div>
-        <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Recursos / Dinheiro</label>
-        <input data-field="recursos" type="text" placeholder="Ex: R$ 1.200 em espécie" class="field-input w-full px-2.5 py-1.5 text-xs font-mono" />
-      </div>
-    </section>
-  </main>
 
   <script>
-    const STORAGE_KEY = 'ficha_investigador_simples_v1';
+    (function () {
+      const STORAGE_KEY = "ficha_investigador_simples_limpa_v1";
 
-    // Funções simples com treino base em Pistola e foco por papel
-    const FUNCOES = [
-      {
-        id: 'combatente',
-        nome: 'Combatente',
-        resumo: 'Treino base em Pistola + foco em Lutar, Pistolas e Esquivar.',
-        bonus: { pistolas: 25, lutar: 30, esquivar: 25, encontrar: 15, primeiros_socorros: 15 }
-      },
-      {
-        id: 'investigador',
-        nome: 'Investigador',
-        resumo: 'Treino base em Pistola + foco em Rifles/Longo Alcance, Encontrar, Psicologia e investigação.',
-        bonus: { pistolas: 10, rifles: 25, encontrar: 30, psicologia: 25, furtividade: 20, usar_biblioteca: 20, escutar: 15 }
-      },
-      {
-        id: 'medico',
-        nome: 'Médico',
-        resumo: 'Treino base em Pistola + foco em Medicina e Primeiros Socorros.',
-        bonus: { pistolas: 10, medicina: 35, primeiros_socorros: 35, psicologia: 20, encontrar: 15 }
-      },
-      {
-        id: 'tecnico',
-        nome: 'Técnico',
-        resumo: 'Treino base em Pistola + foco em Consertos Elétricos, Consertos Mecânicos e Dirigir Auto.',
-        bonus: { pistolas: 10, consertos_eletricos: 30, consertos_mecanicos: 30, dirigir_auto: 25, encontrar: 15 }
-      }
-    ];
+      const PERICIAS_BASE = [
+        { id: "armas_pistola", nome: "Armas de Fogo (Pistola)", base: 20 },
+        { id: "armas_rifle", nome: "Armas de Fogo (Rifle)", base: 25 },
+        { id: "lutar_brigar", nome: "Lutar (Brigar)", base: 25 },
+        { id: "esquivar", nome: "Esquivar (1/2 DES)", base: 0, isEsquiva: true },
+        { id: "encontrar", nome: "Encontrar", base: 25 },
+        { id: "escutar", nome: "Escutar", base: 20 },
+        { id: "furtividade", nome: "Furtividade", base: 20 },
+        { id: "rastrear", nome: "Rastrear", base: 10 },
+        { id: "primeiros_socorros", nome: "Primeiros Socorros", base: 30 },
+        { id: "medicina", nome: "Medicina", base: 1 },
+        { id: "labia", nome: "Lábia", base: 5 },
+        { id: "persuasao", nome: "Persuasão", base: 10 },
+        { id: "intimidacao", nome: "Intimidação", base: 15 },
+        { id: "psicologia", nome: "Psicologia", base: 10 },
+        { id: "usar_biblioteca", nome: "Usar Biblioteca", base: 20 },
+        { id: "historia", nome: "História", base: 5 },
+        { id: "consertos_mecanicos", nome: "Consertos Mecânicos", base: 10 },
+        { id: "consertos_eletricos", nome: "Consertos Elétricos", base: 10 },
+        { id: "dirigir_auto", nome: "Dirigir Automóvel", base: 20 },
+        { id: "sinergia_animal", nome: "Sinergia Animal", base: 10, isSinergia: true }
+      ];
 
-    // Lista reduzida e direta de perícias
-    const PERICIAS = [
-      { id: 'pistolas', nome: 'Pistolas', base: 20 },
-      { id: 'rifles', nome: 'Rifles', base: 25 },
-      { id: 'lutar', nome: 'Lutar', base: 25 },
-      { id: 'esquivar', nome: 'Esquivar', base: 0, meiaDes: true },
-      { id: 'encontrar', nome: 'Encontrar', base: 25 },
-      { id: 'escutar', nome: 'Escutar', base: 20 },
-      { id: 'furtividade', nome: 'Furtividade', base: 20 },
-      { id: 'psicologia', nome: 'Psicologia', base: 10 },
-      { id: 'persuasao', nome: 'Persuasão', base: 10 },
-      { id: 'labia', nome: 'Lábia', base: 5 },
-      { id: 'medicina', nome: 'Medicina', base: 1 },
-      { id: 'primeiros_socorros', nome: 'Primeiros Socorros', base: 30 },
-      { id: 'consertos_eletricos', nome: 'Consertos Elétricos', base: 10 },
-      { id: 'consertos_mecanicos', nome: 'Consertos Mecânicos', base: 5 },
-      { id: 'dirigir_auto', nome: 'Dirigir Auto', base: 20 },
-      { id: 'usar_biblioteca', nome: 'Usar Biblioteca', base: 20 },
-      { id: 'sobrevivencia', nome: 'Sobrevivência', base: 10 },
-      { id: 'lingua_natural', nome: 'Língua Natural', base: 0, usaEdu: true }
-    ];
-
-    const ATRIBUTOS = ['FOR', 'CON', 'TAM', 'DES', 'APA', 'INT', 'POD', 'EDU', 'SORTE'];
-
-    function estadoPadrao() {
-      const pericias = {};
-      PERICIAS.forEach(p => {
-        pericias[p.id] = { treinado: false, manual: 0 };
-      });
-      return {
-        campos: {
-          nome: '',
-          jogador: '',
-          ocupacao: '',
-          idade: '',
-          experiencia: 'novato',
-          funcao: 'investigador',
-          pvBonus: 0,
-          esquivaManual: 0,
-          protecaoNome: '',
-          armadura: 0,
-          anotacoesCaso: '',
-          equipamentos: '',
-          historico: '',
-          recursos: ''
+      const PERKS_PADRAO = [
+        {
+          id: "perk_sangue_frio",
+          nome: "Sangue Frio em Cena",
+          custo: "15 pts",
+          desc: "Mantém a calma sob pressão imediata e reduz penalidades de tensão em situações críticas."
         },
-        atributos: {
-          FOR: 50,
-          CON: 50,
-          TAM: 50,
-          DES: 50,
-          APA: 50,
-          INT: 50,
-          POD: 50,
-          EDU: 50,
-          SORTE: 50
+        {
+          id: "perk_olhar_atento",
+          nome: "Olhar de Investigador",
+          custo: "15 pts",
+          desc: "Nota detalhes fora do lugar em cenas, documentos ou expressões com mais facilidade."
         },
-        // Gasto separado do máximo para o atual acompanhar o máximo automaticamente
-        gasto: {
-          pv: 0,
-          san: 0,
-          pe: 0,
-          sorte: 0
+        {
+          id: "perk_reflexo_rapido",
+          nome: "Reflexo de Reação",
+          custo: "20 pts",
+          desc: "Melhora a prontidão para reagir a emboscadas e ataques inesperados."
         },
-        pericias,
-        armas: [
-          { nome: 'Briga / Desarmado', pericia: 25, dano: '1D3 + DB', alcance: 'Corpo a corpo', municao: '-' },
-          { nome: 'Pistola 9mm', pericia: 20, dano: '1D10', alcance: '15 m', municao: '15' }
-        ]
-      };
-    }
+        {
+          id: "perk_mao_firme",
+          nome: "Mão Firme",
+          custo: "20 pts",
+          desc: "Aumenta a precisão e o controle em manobras delicadas ou disparos sob estresse."
+        },
+        {
+          id: "perk_estomago_forte",
+          nome: "Estômago de Aço",
+          custo: "10 pts",
+          desc: "Suporta cenas pesadas, sangue e ambientes degradados sem perder o foco imediato."
+        },
+        {
+          id: "perk_contato_rua",
+          nome: "Rede de Contatos",
+          custo: "15 pts",
+          desc: "Possui informantes e conhecidos úteis para levantar rumores, acesso ou favores."
+        }
+      ];
 
-    let estado = carregarEstado();
-
-    function carregarEstado() {
-      try {
-        const bruto = localStorage.getItem(STORAGE_KEY);
-        if (!bruto) return estadoPadrao();
-        const salvo = JSON.parse(bruto);
-        const base = estadoPadrao();
-        return {
-          ...base,
-          ...salvo,
-          campos: { ...base.campos, ...(salvo.campos || {}) },
-          atributos: { ...base.atributos, ...(salvo.atributos || {}) },
-          gasto: { ...base.gasto, ...(salvo.gasto || {}) },
-          pericias: { ...base.pericias, ...(salvo.pericias || {}) },
-          armas: Array.isArray(salvo.armas) ? salvo.armas : base.armas
-        };
-      } catch (err) {
-        return estadoPadrao();
-      }
-    }
-
-    function salvarEstado() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
-      } catch (err) {
-        console.warn('Erro ao salvar no localStorage:', err);
-      }
-    }
-
-    function mostrarMensagem(texto) {
-      const toast = document.getElementById('status-toast');
-      toast.textContent = texto;
-      toast.classList.remove('hidden');
-      clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2400);
-    }
-
-    function confirmarLimpeza(aoConfirmar) {
-      const dialog = document.getElementById('confirm-dialog');
-      dialog.classList.remove('hidden');
-      dialog.classList.add('flex');
-      const fechar = () => {
-        dialog.classList.add('hidden');
-        dialog.classList.remove('flex');
-      };
-      document.getElementById('confirm-ok-btn').onclick = () => {
-        fechar();
-        aoConfirmar();
-      };
-      document.getElementById('confirm-cancel-btn').onclick = fechar;
-    }
-
-    function funcaoAtual() {
-      return FUNCOES.find(f => f.id === estado.campos.funcao) || FUNCOES[0];
-    }
-
-    function calcularMaximos() {
-      const { CON = 0, TAM = 0, INT = 0, POD = 0, SORTE = 0 } = estado.atributos;
-      const bonusExp = estado.campos.experiencia === 'veterano' ? 20 : 10;
-      const bonusManualPv = Number(estado.campos.pvBonus) || 0;
-      return {
-        pv: Math.max(1, Math.floor((CON + TAM) / 10) + bonusExp + bonusManualPv),
-        san: Math.max(0, POD),
-        pe: Math.max(0, Math.floor((CON + INT) / 10)),
-        sorte: Math.max(0, SORTE),
-        bonusExp
-      };
-    }
-
-    // Motor único de recálculo automático em tempo real
-    function recalcularTudo(atualizarPericias = true) {
-      const { FOR = 0, CON = 0, TAM = 0, DES = 0, POD = 0, SORTE = 0 } = estado.atributos;
-      const funcao = funcaoAtual();
-      const max = calcularMaximos();
-
-      // Mantém gasto dentro dos limites [0, max]
-      ['pv', 'san', 'pe', 'sorte'].forEach(chave => {
-        const atualGasto = Number(estado.gasto[chave]) || 0;
-        estado.gasto[chave] = Math.max(0, Math.min(max[chave], atualGasto));
-      });
-
-      // Metades e quintos dos atributos
-      ATRIBUTOS.forEach(attr => {
-        const valor = Number(estado.atributos[attr]) || 0;
-        const metadeEl = document.getElementById(`half-${attr}`);
-        const quintoEl = document.getElementById(`fifth-${attr}`);
-        if (metadeEl) metadeEl.textContent = Math.floor(valor / 2);
-        if (quintoEl) quintoEl.textContent = Math.floor(valor / 5);
-      });
-
-      // Resumo da função e etiqueta de experiência
-      document.getElementById('funcao-resumo').textContent = funcao.resumo;
-      document.getElementById('pv-exp-tag').textContent =
-        estado.campos.experiencia === 'veterano' ? '+20 Veterano' : '+10 Novato';
-
-      // PV, SAN, PE e SORTE (atual e máximo)
-      const pvAtual = max.pv - estado.gasto.pv;
-      const sanAtual = max.san - estado.gasto.san;
-      const peAtual = max.pe - estado.gasto.pe;
-      const sorteAtual = max.sorte - estado.gasto.sorte;
-
-      document.getElementById('pv-atual-val').textContent = pvAtual;
-      document.getElementById('pv-max-val').textContent = max.pv;
-
-      document.getElementById('san-atual-val').textContent = sanAtual;
-      document.getElementById('san-max-val').textContent = max.san;
-      document.getElementById('san-max-ref').textContent = max.san;
-
-      document.getElementById('pe-atual-val').textContent = peAtual;
-      document.getElementById('pe-max-val').textContent = max.pe;
-      document.getElementById('pe-max-ref').textContent = max.pe;
-
-      document.getElementById('sorte-atual-val').textContent = sorteAtual;
-      document.getElementById('sorte-max-val').textContent = max.sorte;
-      document.getElementById('sorte-max-ref').textContent = max.sorte;
-
-      // MOV
-      let mov = 8;
-      if (FOR < TAM && DES < TAM) mov = 7;
-      else if (FOR > TAM && DES > TAM) mov = 9;
-      document.getElementById('mov-val').textContent = mov;
-
-      // DB e Corpo baseados em FOR + TAM
-      const somaFT = FOR + TAM;
-      let db = '0';
-      let corpo = '0';
-      if (somaFT >= 129 && somaFT <= 168) {
-        db = '+1D4';
-        corpo = '+1';
-      } else if (somaFT >= 169) {
-        db = '+1D6';
-        corpo = '+2';
-      }
-      document.getElementById('db-val').textContent = db;
-      document.getElementById('corpo-val').textContent = corpo;
-
-      // Esquiva isolada (não apaga bônus da função nem manual)
-      const esqBase = Math.floor(DES / 2);
-      const esqFunc = (funcao.bonus && funcao.bonus.esquivar) ? funcao.bonus.esquivar : 0;
-      const esqManual = Number(estado.campos.esquivaManual) || 0;
-      const esqTotal = esqBase + esqFunc + esqManual;
-
-      document.getElementById('esq-base-input').value = esqBase;
-      document.getElementById('esq-func-input').value = esqFunc;
-      document.getElementById('esq-total-val').textContent = `${esqTotal}%`;
-      document.getElementById('esq-frac-val').textContent = `(${Math.floor(esqTotal / 2)} / ${Math.floor(esqTotal / 5)})`;
-
-      if (atualizarPericias) {
-        renderizarPericias(document.getElementById('skill-filter').value || '');
-      }
-    }
-
-    function renderizarFuncoes() {
-      const select = document.getElementById('select-funcao');
-      select.innerHTML = FUNCOES.map(f => `<option value="${f.id}">${f.nome}</option>`).join('');
-      select.value = estado.campos.funcao;
-    }
-
-    function renderizarAtributos() {
-      const grid = document.getElementById('attributes-grid');
-      grid.innerHTML = ATRIBUTOS.map(attr => {
-        const valor = Number(estado.atributos[attr]) || 0;
-        return `
-          <div class="bg-[#faf4e8]/95 border border-[#2b2a27]/25 rounded-lg p-2 text-center">
-            <label class="block font-display text-[11px] font-bold tracking-wider text-[#2b2a27] mb-1">${attr}</label>
-            <input type="number" data-attr="${attr}" value="${valor}" min="0" max="200"
-              class="field-input no-spin w-full text-center font-mono text-lg font-bold py-0.5 mb-1" />
-            <div class="flex justify-center gap-2 text-[10px] font-mono text-[#5c5040]">
-              <span>½: <strong id="half-${attr}">${Math.floor(valor / 2)}</strong></span>
-              <span>⅕: <strong id="fifth-${attr}">${Math.floor(valor / 5)}</strong></span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('input[data-attr]').forEach(input => {
-        input.addEventListener('input', e => {
-          const attr = e.target.dataset.attr;
-          estado.atributos[attr] = Number(e.target.value) || 0;
-          recalcularTudo();
-          salvarEstado();
-        });
-      });
-    }
-
-    function renderizarPericias(filtro = '') {
-      const container = document.getElementById('skills-list');
-      const funcao = funcaoAtual();
-      const termo = filtro.trim().toLowerCase();
-
-      const itens = PERICIAS.filter(p => !termo || p.nome.toLowerCase().includes(termo));
-
-      container.innerHTML = itens.map(p => {
-        const dados = estado.pericias[p.id] || { treinado: false, manual: 0 };
-        const base = p.meiaDes
-          ? Math.floor((Number(estado.atributos.DES) || 0) / 2)
-          : p.usaEdu
-            ? (Number(estado.atributos.EDU) || 0)
-            : p.base;
-        const bonusFuncao = (funcao.bonus && funcao.bonus[p.id]) ? funcao.bonus[p.id] : 0;
-        const manual = p.id === 'esquivar' ? (Number(estado.campos.esquivaManual) || 0) : (Number(dados.manual) || 0);
-        const total = base + bonusFuncao + manual;
-        const marcado = Boolean(dados.treinado) || bonusFuncao > 0;
-
-        return `
-          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-[#2b2a27]/20 bg-[#faf4e8]/85 text-xs">
-            <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
-              <input type="checkbox" data-skill-check="${p.id}" ${marcado ? 'checked' : ''} class="accent-[#6e2c23] shrink-0" />
-              <span class="truncate font-medium text-[#2b2a27]">${p.nome}</span>
-            </label>
-            <div class="flex items-center gap-1 font-mono text-[11px] shrink-0">
-              <span class="text-[#5c5040] w-6 text-right" title="Base">${base}</span>
-              ${bonusFuncao > 0
-                ? `<span class="text-[#6e2c23] font-bold w-7 text-center" title="Bônus da Função">+${bonusFuncao}</span>`
-                : `<span class="text-[#cbbda4] w-7 text-center" title="Sem bônus de função">0</span>`}
-              <input type="number" data-skill-manual="${p.id}" value="${manual}" title="Ponto manual"
-                class="field-input no-spin w-10 text-center py-0.5 text-[11px]" />
-              <span class="w-8 text-center font-bold bg-[#2b2a27] text-[#f4ebd9] rounded px-1 py-0.5" title="Total">${total}%</span>
-              <span class="text-[10px] text-[#5c5040] w-11 text-right">${Math.floor(total / 2)}/${Math.floor(total / 5)}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      container.querySelectorAll('input[data-skill-check]').forEach(cb => {
-        cb.addEventListener('change', e => {
-          const id = e.target.dataset.skillCheck;
-          if (!estado.pericias[id]) estado.pericias[id] = { treinado: false, manual: 0 };
-          estado.pericias[id].treinado = e.target.checked;
-          salvarEstado();
-        });
-      });
-
-      container.querySelectorAll('input[data-skill-manual]').forEach(inp => {
-        inp.addEventListener('input', e => {
-          const id = e.target.dataset.skillManual;
-          const val = Number(e.target.value) || 0;
-          if (id === 'esquivar') {
-            estado.campos.esquivaManual = val;
-            document.getElementById('esq-manual-input').value = val;
-          } else {
-            if (!estado.pericias[id]) estado.pericias[id] = { treinado: false, manual: 0 };
-            estado.pericias[id].manual = val;
-          }
-          recalcularTudo(false);
-          salvarEstado();
-        });
-      });
-    }
-
-    function renderizarArmas() {
-      const tbody = document.getElementById('weapons-tbody');
-      tbody.innerHTML = estado.armas.map((arma, idx) => {
-        const per = Number(arma.pericia) || 0;
-        return `
-          <tr class="border-b border-[#2b2a27]/15">
-            <td class="p-1.5">
-              <input data-arma-idx="${idx}" data-arma-campo="nome" type="text" value="${arma.nome}" class="field-input w-full px-2 py-1 text-xs font-medium" />
-            </td>
-            <td class="p-1.5 w-16">
-              <input data-arma-idx="${idx}" data-arma-campo="pericia" type="number" value="${per}" class="field-input no-spin w-full text-center font-mono py-1 text-xs" />
-            </td>
-            <td class="p-1.5 text-center font-mono text-[11px] whitespace-nowrap">
-              ${per}% / ${Math.floor(per / 2)}% / ${Math.floor(per / 5)}%
-            </td>
-            <td class="p-1.5 w-24">
-              <input data-arma-idx="${idx}" data-arma-campo="dano" type="text" value="${arma.dano}" class="field-input w-full text-center font-mono py-1 text-xs" />
-            </td>
-            <td class="p-1.5 w-24">
-              <input data-arma-idx="${idx}" data-arma-campo="alcance" type="text" value="${arma.alcance}" class="field-input w-full text-center py-1 text-xs" />
-            </td>
-            <td class="p-1.5 w-16">
-              <input data-arma-idx="${idx}" data-arma-campo="municao" type="text" value="${arma.municao}" class="field-input w-full text-center font-mono py-1 text-xs" />
-            </td>
-            <td class="no-print p-1.5 text-center">
-              <button type="button" data-arma-remover="${idx}" class="text-[#6e2c23] hover:bg-[#6e2c23] hover:text-white rounded px-1.5 py-0.5 text-xs font-bold">×</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      tbody.querySelectorAll('input[data-arma-idx]').forEach(inp => {
-        inp.addEventListener('input', e => {
-          const idx = Number(e.target.dataset.armaIdx);
-          const campo = e.target.dataset.armaCampo;
-          estado.armas[idx][campo] = campo === 'pericia' ? (Number(e.target.value) || 0) : e.target.value;
-          if (campo === 'pericia') renderizarArmas();
-          salvarEstado();
-        });
-      });
-
-      tbody.querySelectorAll('button[data-arma-remover]').forEach(btn => {
-        btn.addEventListener('click', e => {
-          const idx = Number(e.target.dataset.armaRemover);
-          estado.armas.splice(idx, 1);
-          renderizarArmas();
-          salvarEstado();
-        });
-      });
-    }
-
-    function conectarCampos() {
-      document.querySelectorAll('[data-field]').forEach(el => {
-        const chave = el.dataset.field;
-        el.value = estado.campos[chave] ?? '';
-        el.addEventListener('input', () => {
-          estado.campos[chave] = el.type === 'number' ? (Number(el.value) || 0) : el.value;
-          if (['experiencia', 'funcao', 'pvBonus', 'esquivaManual'].includes(chave)) {
-            recalcularTudo();
-          }
-          salvarEstado();
-        });
-      });
-
-      // Botões - e + de PV, SAN, PE e SORTE
-      document.querySelectorAll('[data-adjust]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const recurso = btn.dataset.adjust;
-          const delta = Number(btn.dataset.delta);
-          const max = calcularMaximos()[recurso];
-          // delta +1 reduz o gasto (aumenta atual); delta -1 aumenta o gasto (diminui atual)
-          estado.gasto[recurso] = Math.max(0, Math.min(max, (Number(estado.gasto[recurso]) || 0) - delta));
-          recalcularTudo(false);
-          salvarEstado();
-        });
-      });
-
-      // Botões para restaurar o recurso ao máximo
-      document.querySelectorAll('[data-restore]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const recurso = btn.dataset.restore;
-          estado.gasto[recurso] = 0;
-          recalcularTudo(false);
-          salvarEstado();
-          mostrarMensagem(`${recurso.toUpperCase()} restaurado ao máximo.`);
-        });
-      });
-    }
-
-    // Troca entre as 3 abas
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.remove('hidden');
-      });
-    });
-
-    document.getElementById('skill-filter').addEventListener('input', e => {
-      renderizarPericias(e.target.value);
-    });
-
-    document.getElementById('btn-add-weapon').addEventListener('click', () => {
-      estado.armas.push({ nome: 'Nova Arma', pericia: 20, dano: '1D6', alcance: '10 m', municao: '10' });
-      renderizarArmas();
-      salvarEstado();
-    });
-
-    document.getElementById('btn-export-json').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(estado, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      const slug = (estado.campos.nome || 'investigador').toLowerCase().replace(/[^a-z0-9]+/g, '_');
-      link.href = url;
-      link.download = `ficha_${slug}.json`;
-      link.click();
-      URL.revokeObjectURL(url);
-      mostrarMensagem('Ficha exportada em JSON.');
-    });
-
-    document.getElementById('json-import-input').addEventListener('change', e => {
-      const arquivo = e.target.files[0];
-      if (!arquivo) return;
-      const leitor = new FileReader();
-      leitor.onload = ev => {
-        try {
-          const importado = JSON.parse(ev.target.result);
-          const base = estadoPadrao();
-          estado = {
-            ...base,
-            ...importado,
-            campos: { ...base.campos, ...(importado.campos || {}) },
-            atributos: { ...base.atributos, ...(importado.atributos || {}) },
-            gasto: { ...base.gasto, ...(importado.gasto || {}) },
-            pericias: { ...base.pericias, ...(importado.pericias || {}) },
-            armas: Array.isArray(importado.armas) ? importado.armas : base.armas
-          };
-          salvarEstado();
-          iniciarFicha();
-          mostrarMensagem('Ficha importada com sucesso.');
-        } catch (err) {
-          mostrarMensagem('Arquivo JSON inválido.');
+      const PORTES_ANIMAL = {
+        pequeno: {
+          label: "Porte Pequeno (30 pts)",
+          custo: 30,
+          exemplos: "Ratos, Gambás, Corujas, Aves",
+          forBase: 15,
+          conBase: 35,
+          tamBase: 15,
+          desBase: 70,
+          podBase: 30,
+          apaBase: 40,
+          movBase: 8
+        },
+        medio: {
+          label: "Porte Médio (50 pts)",
+          custo: 50,
+          exemplos: "Cães K-9, Gatos, Raposas",
+          forBase: 55,
+          conBase: 55,
+          tamBase: 35,
+          desBase: 65,
+          podBase: 45,
+          apaBase: 50,
+          movBase: 10
+        },
+        grande: {
+          label: "Porte Grande (70 pts)",
+          custo: 70,
+          exemplos: "Cavalos, Mulas, Cães Molossos Grandes",
+          forBase: 90,
+          conBase: 80,
+          tamBase: 95,
+          desBase: 45,
+          podBase: 50,
+          apaBase: 55,
+          movBase: 12
         }
       };
-      leitor.readAsText(arquivo);
-      e.target.value = '';
-    });
 
-    document.getElementById('btn-clear').addEventListener('click', () => {
-      confirmarLimpeza(() => {
-        estado = estadoPadrao();
-        salvarEstado();
-        iniciarFicha();
-        mostrarMensagem('Ficha limpa.');
+      function estadoInicial() {
+        const skills = {};
+        PERICIAS_BASE.forEach((p) => {
+          skills[p.id] = { marcada: false, bonus: 0 };
+        });
+
+        return {
+          identidade: {
+            nome: "",
+            ocupacao: "",
+            idade: 30,
+            residencia: "",
+            dinheiro: "",
+            pontosLibertos: 0
+          },
+          atributos: {
+            for: 50,
+            con: 50,
+            tam: 50,
+            des: 50,
+            apa: 50,
+            int: 50,
+            pod: 50,
+            edu: 50,
+            sor: 50
+          },
+          status: {
+            pvAtual: 10,
+            pvBonus: 0,
+            sanAtual: 50,
+            sanBonus: 0,
+            peAtual: 10,
+            peBonus: 0
+          },
+          skills,
+          perksAtivas: [],
+          perksCustom: [],
+          armas: [
+            {
+              nome: "Revólver / Pistola",
+              pericia: "Armas de Fogo (Pistola)",
+              chance: 20,
+              dano: "1D10",
+              notas: "Curto alcance"
+            }
+          ],
+          anotacoes: {
+            pistas: "",
+            contatos: ""
+          },
+          animais: []
+        };
+      }
+
+      let estado = carregarEstado();
+
+      function carregarEstado() {
+        try {
+          const bruto = localStorage.getItem(STORAGE_KEY);
+          if (!bruto) return estadoInicial();
+          const parsed = JSON.parse(bruto);
+          const base = estadoInicial();
+          return {
+            ...base,
+            ...parsed,
+            identidade: { ...base.identidade, ...(parsed.identidade || {}) },
+            atributos: { ...base.atributos, ...(parsed.atributos || {}) },
+            status: { ...base.status, ...(parsed.status || {}) },
+            skills: { ...base.skills, ...(parsed.skills || {}) },
+            anotacoes: { ...base.anotacoes, ...(parsed.anotacoes || {}) },
+            perksAtivas: Array.isArray(parsed.perksAtivas) ? parsed.perksAtivas : [],
+            perksCustom: Array.isArray(parsed.perksCustom) ? parsed.perksCustom : [],
+            armas: Array.isArray(parsed.armas) ? parsed.armas : base.armas,
+            animais: Array.isArray(parsed.animais) ? parsed.animais : []
+          };
+        } catch (err) {
+          return estadoInicial();
+        }
+      }
+
+      function salvarEstado() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+        } catch (err) {
+          // Ignora erro de quota caso ocorra
+        }
+      }
+
+      function calcularDbAnimal(somaForTam) {
+        if (somaForTam <= 64) return "-2";
+        if (somaForTam <= 84) return "-1";
+        if (somaForTam <= 128) return "0";
+        if (somaForTam <= 168) return "+1D4";
+        return "+1D6";
+      }
+
+      function calcularDbHumano(somaForTam) {
+        if (somaForTam <= 64) return { db: "-2", corpo: "-2" };
+        if (somaForTam <= 84) return { db: "-1", corpo: "-1" };
+        if (somaForTam <= 124) return { db: "0", corpo: "0" };
+        if (somaForTam <= 164) return { db: "+1D4", corpo: "+1" };
+        if (somaForTam <= 204) return { db: "+1D6", corpo: "+2" };
+        const extra = Math.floor((somaForTam - 205) / 20) + 1;
+        return { db: "+" + extra + "D6", corpo: "+" + (extra + 1) };
+      }
+
+      function rolarDado(faces) {
+        return Math.floor(Math.random() * faces) + 1;
+      }
+
+      function rolarAtributosPorPorte(porteKey) {
+        if (porteKey === "pequeno") {
+          return {
+            for: rolarDado(6) * 5,
+            con: (rolarDado(6) + rolarDado(6)) * 5,
+            tam: rolarDado(6) * 5,
+            des: (rolarDado(6) + rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5,
+            pod: (rolarDado(6) + rolarDado(6)) * 5,
+            apa: (rolarDado(6) + rolarDado(6)) * 5
+          };
+        }
+        if (porteKey === "grande") {
+          return {
+            for: (rolarDado(6) + rolarDado(6) + rolarDado(6) + rolarDado(6) + 6) * 5,
+            con: (rolarDado(6) + rolarDado(6) + rolarDado(6) + 6) * 5,
+            tam: (rolarDado(6) + rolarDado(6) + rolarDado(6) + rolarDado(6) + 6) * 5,
+            des: (rolarDado(6) + rolarDado(6)) * 5,
+            pod: (rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5,
+            apa: (rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5
+          };
+        }
+        return {
+          for: (rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5,
+          con: (rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5,
+          tam: (rolarDado(6) + rolarDado(6)) * 5,
+          des: (rolarDado(6) + rolarDado(6) + rolarDado(6) + 3) * 5,
+          pod: (rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5,
+          apa: (rolarDado(6) + rolarDado(6) + rolarDado(6)) * 5
+        };
+      }
+
+      function sincronizarCabecalhoEAtributos() {
+        document.getElementById("nomeInvestigador").value = estado.identidade.nome;
+        document.getElementById("ocupacao").value = estado.identidade.ocupacao;
+        document.getElementById("idade").value = estado.identidade.idade;
+        document.getElementById("residencia").value = estado.identidade.residencia;
+        document.getElementById("dinheiro").value = estado.identidade.dinheiro;
+        document.getElementById("pontosLibertos").value = estado.identidade.pontosLibertos;
+
+        ["for", "con", "tam", "des", "apa", "int", "pod", "edu", "sor"].forEach((k) => {
+          const val = Number(estado.atributos[k]) || 0;
+          const inp = document.getElementById("attr_" + k);
+          if (inp) inp.value = val;
+          const sub = document.getElementById("sub_" + k);
+          if (sub) {
+            sub.textContent = "Metade: " + Math.floor(val / 2) + " | Quinto: " + Math.floor(val / 5);
+          }
+        });
+
+        document.getElementById("pvAtual").value = estado.status.pvAtual;
+        document.getElementById("pvBonus").value = estado.status.pvBonus;
+        document.getElementById("sanAtual").value = estado.status.sanAtual;
+        document.getElementById("sanBonus").value = estado.status.sanBonus;
+        document.getElementById("peAtual").value = estado.status.peAtual;
+        document.getElementById("peBonus").value = estado.status.peBonus;
+
+        const a = estado.atributos;
+        const pvMax = Math.max(1, Math.floor((Number(a.con) + Number(a.tam)) / 10) + (Number(estado.status.pvBonus) || 0));
+        const sanMax = Math.max(0, Number(a.pod) + (Number(estado.status.sanBonus) || 0));
+        const peMax = Math.max(1, Math.floor(Number(a.pod) / 5) + (Number(estado.status.peBonus) || 0));
+
+        document.getElementById("pvMaxBadge").textContent = "Máx: " + pvMax;
+        document.getElementById("sanMaxBadge").textContent = "Máx: " + sanMax;
+        document.getElementById("peMaxBadge").textContent = "Máx: " + peMax;
+
+        let mov = 8;
+        if (Number(a.des) < Number(a.tam) && Number(a.for) < Number(a.tam)) {
+          mov = 7;
+        } else if (Number(a.des) > Number(a.tam) && Number(a.for) > Number(a.tam)) {
+          mov = 9;
+        }
+        const nadar = Math.max(1, Math.floor(mov / 2));
+        const deriv = calcularDbHumano(Number(a.for) + Number(a.tam));
+        const esquivaBase = Math.floor(Number(a.des) / 2);
+
+        document.getElementById("movValor").textContent = String(mov);
+        document.getElementById("nadarValor").textContent = String(nadar);
+        document.getElementById("dbValor").textContent = deriv.db;
+        document.getElementById("corpoValor").textContent = deriv.corpo;
+        document.getElementById("esquivaValor").textContent = esquivaBase + "%";
+
+        document.getElementById("anotPistas").value = estado.anotacoes.pistas;
+        document.getElementById("anotContatos").value = estado.anotacoes.contatos;
+      }
+
+      function renderPericias() {
+        const container = document.getElementById("listaPericias");
+        const filtro = (document.getElementById("filtroPericia").value || "").trim().toLowerCase();
+        const esquivaBase = Math.floor((Number(estado.atributos.des) || 0) / 2);
+
+        container.innerHTML = "";
+        let totalMarcadas = 0;
+
+        PERICIAS_BASE.forEach((p) => {
+          const itemState = estado.skills[p.id] || { marcada: false, bonus: 0 };
+          if (itemState.marcada) totalMarcadas += 1;
+
+          if (filtro && !p.nome.toLowerCase().includes(filtro)) return;
+
+          const baseEfetiva = p.isEsquiva ? esquivaBase : p.base;
+          const total = baseEfetiva + (Number(itemState.bonus) || 0);
+
+          const row = document.createElement("div");
+          row.className = "pericia-item" + (itemState.marcada ? " marcada" : "");
+
+          const chk = document.createElement("input");
+          chk.type = "checkbox";
+          chk.checked = Boolean(itemState.marcada);
+          chk.title = "Marcar perícia";
+          chk.addEventListener("change", () => {
+            estado.skills[p.id] = { ...itemState, marcada: chk.checked };
+            salvarEstado();
+            renderPericias();
+          });
+
+          const nomeSpan = document.createElement("span");
+          nomeSpan.className = "pericia-nome";
+          nomeSpan.textContent = p.nome;
+          nomeSpan.title = p.nome;
+
+          const baseSpan = document.createElement("span");
+          baseSpan.className = "pericia-base";
+          baseSpan.textContent = "Base " + baseEfetiva;
+
+          const inpBonus = document.createElement("input");
+          inpBonus.type = "number";
+          inpBonus.value = Number(itemState.bonus) || 0;
+          inpBonus.title = "Pontos adicionais";
+          inpBonus.addEventListener("change", () => {
+            const novoBonus = Number(inpBonus.value) || 0;
+            estado.skills[p.id] = { ...itemState, bonus: novoBonus };
+            if (p.isSinergia && estado.animais.length > 0) {
+              estado.animais[0].sinergia = novoBonus;
+            }
+            salvarEstado();
+            renderPericias();
+            if (p.isSinergia) renderAnimais();
+          });
+
+          const totalSpan = document.createElement("span");
+          totalSpan.className = "pericia-total";
+          totalSpan.textContent = total + "%";
+
+          row.appendChild(chk);
+          row.appendChild(nomeSpan);
+          row.appendChild(baseSpan);
+          row.appendChild(inpBonus);
+          row.appendChild(totalSpan);
+          container.appendChild(row);
+        });
+
+        document.getElementById("contadorPericias").textContent = "Marcadas: " + totalMarcadas + " / " + PERICIAS_BASE.length;
+      }
+
+      function renderPerks() {
+        const grid = document.getElementById("gridPerks");
+        grid.innerHTML = "";
+
+        const todas = [...PERKS_PADRAO, ...(estado.perksCustom || [])];
+        todas.forEach((perk) => {
+          const ativa = estado.perksAtivas.includes(perk.id);
+          const card = document.createElement("div");
+          card.className = "perk-card" + (ativa ? " ativa" : "");
+
+          const topo = document.createElement("div");
+          topo.className = "perk-topo";
+
+          const chkLabel = document.createElement("label");
+          chkLabel.style.display = "flex";
+          chkLabel.style.alignItems = "center";
+          chkLabel.style.gap = "6px";
+          chkLabel.style.fontWeight = "bold";
+          chkLabel.style.cursor = "pointer";
+
+          const chk = document.createElement("input");
+          chk.type = "checkbox";
+          chk.checked = ativa;
+          chk.addEventListener("change", () => {
+            if (chk.checked) {
+              if (!estado.perksAtivas.includes(perk.id)) estado.perksAtivas.push(perk.id);
+            } else {
+              estado.perksAtivas = estado.perksAtivas.filter((id) => id !== perk.id);
+            }
+            salvarEstado();
+            renderPerks();
+          });
+
+          const tituloTxt = document.createElement("span");
+          tituloTxt.textContent = perk.nome;
+
+          chkLabel.appendChild(chk);
+          chkLabel.appendChild(tituloTxt);
+
+          const badge = document.createElement("span");
+          badge.className = "perk-custo";
+          badge.textContent = perk.custo || "Livre";
+
+          topo.appendChild(chkLabel);
+          topo.appendChild(badge);
+
+          const descP = document.createElement("p");
+          descP.className = "perk-desc";
+          descP.textContent = perk.desc || "";
+
+          card.appendChild(topo);
+          card.appendChild(descP);
+
+          if (perk.custom) {
+            const btnRem = document.createElement("button");
+            btnRem.type = "button";
+            btnRem.className = "perigo";
+            btnRem.style.alignSelf = "flex-end";
+            btnRem.style.padding = "3px 8px";
+            btnRem.style.fontSize = "0.75rem";
+            btnRem.textContent = "Remover";
+            btnRem.addEventListener("click", () => {
+              estado.perksCustom = (estado.perksCustom || []).filter((p) => p.id !== perk.id);
+              estado.perksAtivas = estado.perksAtivas.filter((id) => id !== perk.id);
+              salvarEstado();
+              renderPerks();
+            });
+            card.appendChild(btnRem);
+          }
+
+          grid.appendChild(card);
+        });
+      }
+
+      function renderArmas() {
+        const tbody = document.getElementById("corpoTabelaArmas");
+        tbody.innerHTML = "";
+
+        estado.armas.forEach((arma, idx) => {
+          const tr = document.createElement("tr");
+
+          const criarCelulaInput = (campo, tipo, valor) => {
+            const td = document.createElement("td");
+            const inp = document.createElement("input");
+            inp.type = tipo;
+            inp.value = valor;
+            inp.addEventListener("change", () => {
+              estado.armas[idx][campo] = tipo === "number" ? Number(inp.value) || 0 : inp.value;
+              salvarEstado();
+            });
+            td.appendChild(inp);
+            return td;
+          };
+
+          tr.appendChild(criarCelulaInput("nome", "text", arma.nome || ""));
+          tr.appendChild(criarCelulaInput("pericia", "text", arma.pericia || ""));
+          tr.appendChild(criarCelulaInput("chance", "number", Number(arma.chance) || 0));
+          tr.appendChild(criarCelulaInput("dano", "text", arma.dano || ""));
+          tr.appendChild(criarCelulaInput("notas", "text", arma.notas || ""));
+
+          const tdAcao = document.createElement("td");
+          const btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.className = "perigo";
+          btnDel.textContent = "X";
+          btnDel.addEventListener("click", () => {
+            estado.armas.splice(idx, 1);
+            salvarEstado();
+            renderArmas();
+          });
+          tdAcao.appendChild(btnDel);
+          tr.appendChild(tdAcao);
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderAnimais() {
+        const container = document.getElementById("listaAnimais");
+        container.innerHTML = "";
+
+        if (!estado.animais.length) {
+          const vazio = document.createElement("p");
+          vazio.style.fontSize = "0.86rem";
+          vazio.style.color = "var(--tinta-suave)";
+          vazio.textContent = "Nenhum animal companheiro adicionado. Clique em + Adicionar Animal para criar uma ficha.";
+          container.appendChild(vazio);
+          return;
+        }
+
+        estado.animais.forEach((animal, idx) => {
+          const porte = PORTES_ANIMAL[animal.porte] || PORTES_ANIMAL.medio;
+          const a = animal.atributos || {
+            for: porte.forBase,
+            con: porte.conBase,
+            tam: porte.tamBase,
+            des: porte.desBase,
+            pod: porte.podBase,
+            apa: porte.apaBase
+          };
+
+          const pvMax = Math.max(1, Math.floor((Number(a.con) + Number(a.tam)) / 10) + 10);
+          const esquiva = Math.floor((Number(a.des) || 0) / 2);
+          const mov = porte.movBase;
+          const db = calcularDbAnimal((Number(a.for) || 0) + (Number(a.tam) || 0));
+          const corpo = calcularDbHumano((Number(a.for) || 0) + (Number(a.tam) || 0)).corpo;
+
+          const card = document.createElement("div");
+          card.className = "animal-card";
+
+          const header = document.createElement("div");
+          header.className = "animal-header";
+
+          const titulo = document.createElement("strong");
+          titulo.textContent = (animal.nome || "Companheiro #" + (idx + 1)) + " — " + porte.label;
+
+          const acoesHeader = document.createElement("div");
+          acoesHeader.style.display = "flex";
+          acoesHeader.style.gap = "6px";
+
+          const btnRolar = document.createElement("button");
+          btnRolar.type = "button";
+          btnRolar.textContent = "Rolar Atributos do Porte";
+          btnRolar.addEventListener("click", () => {
+            estado.animais[idx].atributos = rolarAtributosPorPorte(estado.animais[idx].porte || "medio");
+            salvarEstado();
+            renderAnimais();
+          });
+
+          const btnRemover = document.createElement("button");
+          btnRemover.type = "button";
+          btnRemover.className = "perigo";
+          btnRemover.textContent = "Remover";
+          btnRemover.addEventListener("click", () => {
+            estado.animais.splice(idx, 1);
+            salvarEstado();
+            renderAnimais();
+          });
+
+          acoesHeader.appendChild(btnRolar);
+          acoesHeader.appendChild(btnRemover);
+          header.appendChild(titulo);
+          header.appendChild(acoesHeader);
+          card.appendChild(header);
+
+          const linhaDados = document.createElement("div");
+          linhaDados.className = "grid-cabecalho";
+
+          const campoNome = document.createElement("div");
+          campoNome.className = "campo";
+          const lblNome = document.createElement("label");
+          lblNome.textContent = "Nome";
+          const inpNome = document.createElement("input");
+          inpNome.type = "text";
+          inpNome.value = animal.nome || "";
+          inpNome.placeholder = "Nome do animal";
+          inpNome.addEventListener("change", () => {
+            estado.animais[idx].nome = inpNome.value;
+            salvarEstado();
+            renderAnimais();
+          });
+          campoNome.appendChild(lblNome);
+          campoNome.appendChild(inpNome);
+
+          const campoRaca = document.createElement("div");
+          campoRaca.className = "campo";
+          const lblRaca = document.createElement("label");
+          lblRaca.textContent = "Espécie / Raça";
+          const inpRaca = document.createElement("input");
+          inpRaca.type = "text";
+          inpRaca.value = animal.raca || "";
+          inpRaca.placeholder = "Ex.: Pastor Alemão, Coruja, Cavalo";
+          inpRaca.addEventListener("change", () => {
+            estado.animais[idx].raca = inpRaca.value;
+            salvarEstado();
+          });
+          campoRaca.appendChild(lblRaca);
+          campoRaca.appendChild(inpRaca);
+
+          const campoPorte = document.createElement("div");
+          campoPorte.className = "campo";
+          const lblPorte = document.createElement("label");
+          lblPorte.textContent = "Porte";
+          const selPorte = document.createElement("select");
+          Object.entries(PORTES_ANIMAL).forEach(([chave, info]) => {
+            const opt = document.createElement("option");
+            opt.value = chave;
+            opt.textContent = info.label;
+            if ((animal.porte || "medio") === chave) opt.selected = true;
+            selPorte.appendChild(opt);
+          });
+          selPorte.addEventListener("change", () => {
+            const novoPorte = selPorte.value;
+            const info = PORTES_ANIMAL[novoPorte];
+            estado.animais[idx].porte = novoPorte;
+            estado.animais[idx].atributos = {
+              for: info.forBase,
+              con: info.conBase,
+              tam: info.tamBase,
+              des: info.desBase,
+              pod: info.podBase,
+              apa: info.apaBase
+            };
+            salvarEstado();
+            renderAnimais();
+          });
+          campoPorte.appendChild(lblPorte);
+          campoPorte.appendChild(selPorte);
+
+          const campoSinergia = document.createElement("div");
+          campoSinergia.className = "campo";
+          const lblSinergia = document.createElement("label");
+          lblSinergia.textContent = "Sinergia Animal (Sincronizada)";
+          const inpSinergia = document.createElement("input");
+          inpSinergia.type = "number";
+          const sinergiaAtual =
+            idx === 0
+              ? Number((estado.skills.sinergia_animal && estado.skills.sinergia_animal.bonus) || 0)
+              : Number(animal.sinergia || 0);
+          inpSinergia.value = sinergiaAtual;
+          inpSinergia.addEventListener("change", () => {
+            const v = Number(inpSinergia.value) || 0;
+            estado.animais[idx].sinergia = v;
+            if (idx === 0) {
+              estado.skills.sinergia_animal = {
+                ...(estado.skills.sinergia_animal || { marcada: false }),
+                bonus: v
+              };
+              renderPericias();
+            }
+            salvarEstado();
+            renderAnimais();
+          });
+          campoSinergia.appendChild(lblSinergia);
+          campoSinergia.appendChild(inpSinergia);
+
+          linhaDados.appendChild(campoNome);
+          linhaDados.appendChild(campoRaca);
+          linhaDados.appendChild(campoPorte);
+          linhaDados.appendChild(campoSinergia);
+          card.appendChild(linhaDados);
+
+          const gridAttrs = document.createElement("div");
+          gridAttrs.className = "animal-attrs";
+
+          const chavesAnimal = [
+            { k: "for", label: "FOR" },
+            { k: "con", label: "CON" },
+            { k: "tam", label: "TAM" },
+            { k: "des", label: "DES" },
+            { k: "pod", label: "POD" },
+            { k: "apa", label: "APA" }
+          ];
+
+          chavesAnimal.forEach((item) => {
+            const box = document.createElement("div");
+            box.className = "attr-box";
+            const sig = document.createElement("div");
+            sig.className = "sigla";
+            sig.textContent = item.label;
+            const inp = document.createElement("input");
+            inp.type = "number";
+            inp.value = Number(a[item.k]) || 0;
+            inp.addEventListener("change", () => {
+              estado.animais[idx].atributos = {
+                ...a,
+                [item.k]: Number(inp.value) || 0
+              };
+              salvarEstado();
+              renderAnimais();
+            });
+            box.appendChild(sig);
+            box.appendChild(inp);
+            gridAttrs.appendChild(box);
+          });
+          card.appendChild(gridAttrs);
+
+          const statsGrid = document.createElement("div");
+          statsGrid.className = "animal-stats";
+
+          const criarCardDerivado = (rotulo, textoValor) => {
+            const d = document.createElement("div");
+            d.className = "derivado-box";
+            const r = document.createElement("div");
+            r.className = "rotulo";
+            r.textContent = rotulo;
+            const v = document.createElement("div");
+            v.className = "valor";
+            v.textContent = textoValor;
+            d.appendChild(r);
+            d.appendChild(v);
+            return d;
+          };
+
+          statsGrid.appendChild(criarCardDerivado("PV Máx", String(pvMax)));
+          statsGrid.appendChild(criarCardDerivado("Esquiva", esquiva + "%"));
+          statsGrid.appendChild(criarCardDerivado("Movimento", String(mov)));
+          statsGrid.appendChild(criarCardDerivado("DB Animal", db));
+          statsGrid.appendChild(criarCardDerivado("Corpo", corpo));
+          card.appendChild(statsGrid);
+
+          const habTitulo = document.createElement("div");
+          habTitulo.className = "bloco-titulo";
+          habTitulo.style.marginTop = "10px";
+          habTitulo.innerHTML = "<span>Ataques & Habilidades</span>";
+          const btnAddHab = document.createElement("button");
+          btnAddHab.type = "button";
+          btnAddHab.textContent = "+ Ataque / Habilidade";
+          btnAddHab.addEventListener("click", () => {
+            if (!Array.isArray(estado.animais[idx].habilidades)) estado.animais[idx].habilidades = [];
+            estado.animais[idx].habilidades.push({ nome: "", teste: "", efeito: "" });
+            salvarEstado();
+            renderAnimais();
+          });
+          habTitulo.appendChild(btnAddHab);
+          card.appendChild(habTitulo);
+
+          const habs = Array.isArray(animal.habilidades) ? animal.habilidades : [];
+          if (habs.length) {
+            const tab = document.createElement("table");
+            tab.innerHTML = "<thead><tr><th>Nome</th><th>Teste / Valor</th><th>Efeito / Dano</th><th>Ação</th></tr></thead>";
+            const tb = document.createElement("tbody");
+            habs.forEach((h, hIdx) => {
+              const tr = document.createElement("tr");
+              ["nome", "teste", "efeito"].forEach((campo) => {
+                const td = document.createElement("td");
+                const inp = document.createElement("input");
+                inp.type = "text";
+                inp.value = h[campo] || "";
+                inp.addEventListener("change", () => {
+                  estado.animais[idx].habilidades[hIdx][campo] = inp.value;
+                  salvarEstado();
+                });
+                td.appendChild(inp);
+                tr.appendChild(td);
+              });
+              const tdDel = document.createElement("td");
+              const bDel = document.createElement("button");
+              bDel.type = "button";
+              bDel.className = "perigo";
+              bDel.textContent = "X";
+              bDel.addEventListener("click", () => {
+                estado.animais[idx].habilidades.splice(hIdx, 1);
+                salvarEstado();
+                renderAnimais();
+              });
+              tdDel.appendChild(bDel);
+              tr.appendChild(tdDel);
+              tb.appendChild(tr);
+            });
+            tab.appendChild(tb);
+            card.appendChild(tab);
+          }
+
+          const campoEquip = document.createElement("div");
+          campoEquip.className = "campo";
+          campoEquip.style.marginTop = "8px";
+          const lblEquip = document.createElement("label");
+          lblEquip.textContent = "Equipamento do Animal";
+          const txtEquip = document.createElement("textarea");
+          txtEquip.style.minHeight = "62px";
+          txtEquip.value = animal.equipamento || "";
+          txtEquip.placeholder = "Coleira, peitoral, proteção, bolsa de carga...";
+          txtEquip.addEventListener("change", () => {
+            estado.animais[idx].equipamento = txtEquip.value;
+            salvarEstado();
+          });
+          campoEquip.appendChild(lblEquip);
+          campoEquip.appendChild(txtEquip);
+          card.appendChild(campoEquip);
+
+          container.appendChild(card);
+        });
+      }
+
+      function atualizarTudo() {
+        sincronizarCabecalhoEAtributos();
+        renderPericias();
+        renderPerks();
+        renderArmas();
+        renderAnimais();
+      }
+
+      // Eventos de identidade e status
+      const mapaIdentidade = [
+        ["nomeInvestigador", "nome", "string"],
+        ["ocupacao", "ocupacao", "string"],
+        ["idade", "idade", "number"],
+        ["residencia", "residencia", "string"],
+        ["dinheiro", "dinheiro", "string"],
+        ["pontosLibertos", "pontosLibertos", "number"]
+      ];
+      mapaIdentidade.forEach(([elId, prop, tipo]) => {
+        document.getElementById(elId).addEventListener("change", (e) => {
+          estado.identidade[prop] = tipo === "number" ? Number(e.target.value) || 0 : e.target.value;
+          salvarEstado();
+          sincronizarCabecalhoEAtributos();
+        });
       });
-    });
 
-    document.getElementById('btn-print').addEventListener('click', () => window.print());
+      ["for", "con", "tam", "des", "apa", "int", "pod", "edu", "sor"].forEach((k) => {
+        document.getElementById("attr_" + k).addEventListener("change", (e) => {
+          estado.atributos[k] = Number(e.target.value) || 0;
+          salvarEstado();
+          sincronizarCabecalhoEAtributos();
+          renderPericias();
+        });
+      });
 
-    function iniciarFicha() {
-      renderizarFuncoes();
-      conectarCampos();
-      renderizarAtributos();
-      renderizarArmas();
-      recalcularTudo();
-    }
+      ["pvAtual", "pvBonus", "sanAtual", "sanBonus", "peAtual", "peBonus"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", (e) => {
+          estado.status[id] = Number(e.target.value) || 0;
+          salvarEstado();
+          sincronizarCabecalhoEAtributos();
+        });
+      });
 
-    window.addEventListener('DOMContentLoaded', iniciarFicha);
+      document.getElementById("anotPistas").addEventListener("change", (e) => {
+        estado.anotacoes.pistas = e.target.value;
+        salvarEstado();
+      });
+
+      document.getElementById("anotContatos").addEventListener("change", (e) => {
+        estado.anotacoes.contatos = e.target.value;
+        salvarEstado();
+      });
+
+      document.getElementById("filtroPericia").addEventListener("input", renderPericias);
+
+      document.getElementById("btnAddPerk").addEventListener("click", () => {
+        const nome = document.getElementById("novaPerkNome").value.trim();
+        const custo = document.getElementById("novaPerkCusto").value.trim() || "Livre";
+        const desc = document.getElementById("novaPerkDesc").value.trim();
+        if (!nome) return;
+        estado.perksCustom.push({
+          id: "custom_" + Date.now(),
+          nome,
+          custo,
+          desc,
+          custom: true
+        });
+        document.getElementById("novaPerkNome").value = "";
+        document.getElementById("novaPerkCusto").value = "";
+        document.getElementById("novaPerkDesc").value = "";
+        salvarEstado();
+        renderPerks();
+      });
+
+      document.getElementById("btnAddArma").addEventListener("click", () => {
+        estado.armas.push({ nome: "", pericia: "", chance: 0, dano: "", notas: "" });
+        salvarEstado();
+        renderArmas();
+      });
+
+      document.getElementById("btnAddAnimal").addEventListener("click", () => {
+        const portePadrao = PORTES_ANIMAL.medio;
+        const sinergiaAtual = Number((estado.skills.sinergia_animal && estado.skills.sinergia_animal.bonus) || 0);
+        estado.animais.push({
+          nome: "",
+          raca: "",
+          porte: "medio",
+          sinergia: sinergiaAtual,
+          atributos: {
+            for: portePadrao.forBase,
+            con: portePadrao.conBase,
+            tam: portePadrao.tamBase,
+            des: portePadrao.desBase,
+            pod: portePadrao.podBase,
+            apa: portePadrao.apaBase
+          },
+          habilidades: [],
+          equipamento: ""
+        });
+        salvarEstado();
+        renderAnimais();
+      });
+
+      // Troca de abas
+      document.querySelectorAll(".aba-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const alvo = btn.dataset.aba;
+          document.querySelectorAll(".aba-btn").forEach((b) => b.classList.remove("ativa"));
+          document.querySelectorAll(".painel-aba").forEach((p) => p.classList.remove("ativa"));
+          btn.classList.add("ativa");
+          const painel = document.getElementById("aba-" + alvo);
+          if (painel) painel.classList.add("ativa");
+        });
+      });
+
+      // Salvar, Exportar, Importar, Limpar
+      document.getElementById("btnSalvarAgora").addEventListener("click", () => {
+        salvarEstado();
+        const btn = document.getElementById("btnSalvarAgora");
+        const textoAntigo = btn.textContent;
+        btn.textContent = "Salvo!";
+        setTimeout(() => {
+          btn.textContent = textoAntigo;
+        }, 1200);
+      });
+
+      document.getElementById("btnExportarJson").addEventListener("click", () => {
+        const dadosStr = JSON.stringify(estado, null, 2);
+        const blob = new Blob([dadosStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = (estado.identidade.nome || "investigador").toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_ficha.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("inputImportarJson").addEventListener("change", (e) => {
+        const arq = e.target.files && e.target.files[0];
+        if (!arq) return;
+        const leitor = new FileReader();
+        leitor.onload = () => {
+          try {
+            const importado = JSON.parse(String(leitor.result || "{}"));
+            const base = estadoInicial();
+            estado = {
+              ...base,
+              ...importado,
+              identidade: { ...base.identidade, ...(importado.identidade || {}) },
+              atributos: { ...base.atributos, ...(importado.atributos || {}) },
+              status: { ...base.status, ...(importado.status || {}) },
+              skills: { ...base.skills, ...(importado.skills || {}) },
+              anotacoes: { ...base.anotacoes, ...(importado.anotacoes || {}) }
+            };
+            salvarEstado();
+            atualizarTudo();
+          } catch (err) {
+            // Ignora JSON inválido
+          }
+        };
+        leitor.readAsText(arq);
+        e.target.value = "";
+      });
+
+      document.getElementById("btnLimparFicha").addEventListener("click", () => {
+        estado = estadoInicial();
+        salvarEstado();
+        atualizarTudo();
+      });
+
+      atualizarTudo();
+    })();
   </script>
 </body>
 </html>
