@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ficha de Investigador</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            polen: '#f4ebd9',
+            polenDark: '#e9dcc2',
+            polenCard: '#faf4e8',
+            ink: '#2b2a27',
+            inkSoft: '#4f4639',
+            accent: '#6e2c23'
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Roboto Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilo de papel antigo / dossiê em tons de pólen */
+    body {
+      background-color: #dfd4be;
+      background-image:
+        radial-gradient(rgba(43, 42, 39, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(43, 42, 39, 0.04) 1px, transparent 0);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      color: #2b2a27;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .sheet-paper {
+      background-color: #f4ebd9;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.55), transparent 50%),
+        radial-gradient(circle at 85% 90%, rgba(155, 130, 92, 0.14), transparent 58%);
+      box-shadow: 0 14px 36px rgba(34, 28, 20, 0.2), 0 0 0 1px rgba(43, 42, 39, 0.18);
+    }
+
+    .field-input {
+      background: rgba(250, 244, 232, 0.82);
+      border: 1px solid rgba(43, 42, 39, 0.26);
+      color: #2b2a27;
+      border-radius: 0.375rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      background: #fffdf9;
+      border-color: #6e2c23;
+      box-shadow: 0 0 0 2px rgba(110, 44, 35, 0.14);
+    }
+
+    .field-input[readonly] {
+      background: rgba(233, 220, 194, 0.72);
+      cursor: default;
+    }
+
+    /* Remove setas nativas em inputs numéricos compactos */
+    input[type='number'].no-spin::-webkit-inner-spin-button,
+    input[type='number'].no-spin::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'].no-spin {
+      -moz-appearance: textfield;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background-color: #2b2a27;
+      color: #f4ebd9;
+      border-color: #2b2a27;
+    }
+
+    /* Barra de abas sem corte no celular */
+    .tabs-bar::-webkit-scrollbar {
+      height: 4px;
+    }
+    .tabs-bar::-webkit-scrollbar-thumb {
+      background: #8c7b65;
+      border-radius: 9999px;
+    }
+
+    /* Impressão / Exportar PDF */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #f4ebd9 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet-paper {
+        box-shadow: none !important;
+        border: 1px solid #2b2a27 !important;
+        border-radius: 0 !important;
+      }
+      .tab-panel {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 1px dashed rgba(43, 42, 39, 0.35);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-3 px-2 sm:px-4 md:py-7">
+
+  <!-- Barra Superior de Ações -->
+  <div class="no-print max-w-5xl mx-auto mb-3 flex flex-wrap items-center justify-between gap-2 bg-[#2b2a27] text-[#f4ebd9] px-3 sm:px-4 py-2.5 rounded-lg shadow">
+    <span class="font-display font-bold tracking-wider text-xs sm:text-sm uppercase">Ficha de Investigador</span>
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <button id="btn-export-json" type="button" class="bg-[#423d35] hover:bg-[#544e44] text-xs px-2.5 sm:px-3 py-1.5 rounded-md font-medium transition">
+        Exportar JSON
+      </button>
+      <label class="cursor-pointer bg-[#423d35] hover:bg-[#544e44] text-xs px-2.5 sm:px-3 py-1.5 rounded-md font-medium transition">
+        <span>Importar JSON</span>
+        <input id="json-import-input" type="file" accept="application/json" class="hidden" />
+      </label>
+      <button id="btn-clear" type="button" class="bg-[#59251e] hover:bg-[#6e2c23] text-xs px-2.5 sm:px-3 py-1.5 rounded-md font-medium transition">
+        Limpar
+      </button>
+      <button id="btn-print" type="button" class="bg-[#d6c29a] hover:bg-[#e4d3b0] text-[#2b2a27] text-xs px-2.5 sm:px-3 py-1.5 rounded-md font-bold transition">
+        Imprimir / PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Caixa de Mensagem (sem alert) -->
+  <div id="status-toast" class="no-print fixed bottom-4 right-4 z-50 hidden bg-[#2b2a27] text-[#f4ebd9] border border-[#d6c29a]/40 px-4 py-2 rounded-lg shadow-lg text-xs sm:text-sm font-medium"></div>
+
+  <!-- Modal de Confirmação (sem confirm) -->
+  <div id="confirm-dialog" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-[#f4ebd9] border-2 border-[#2b2a27] rounded-xl max-w-sm w-full p-5 shadow-2xl">
+      <h3 class="font-display font-bold text-base text-[#2b2a27] mb-1.5">Limpar Ficha</h3>
+      <p class="text-xs sm:text-sm text-[#4f4639] mb-4">Deseja apagar todos os dados salvos desta ficha e voltar aos valores iniciais?</p>
+      <div class="flex justify-end gap-2">
+        <button id="confirm-cancel-btn" type="button" class="px-3 py-1.5 rounded-md border border-[#2b2a27]/35 text-xs font-semibold hover:bg-[#e9dcc2]">Cancelar</button>
+        <button id="confirm-ok-btn" type="button" class="px-3 py-1.5 rounded-md bg-[#6e2c23] text-[#f4ebd9] text-xs font-semibold hover:bg-[#54211a]">Limpar Tudo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Folha Principal -->
+  <main class="sheet-paper max-w-5xl mx-auto rounded-xl p-3 sm:p-6 md:p-7 border border-[#2b2a27]/25">
+
+    <!-- Cabeçalho e Dados Básicos -->
+    <header class="border-b-2 border-[#2b2a27]/80 pb-4 mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 mb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6e2c23] block">Registro de Campo</span>
+          <h1 class="font-display text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide text-[#2b2a27]">
+            Ficha de Investigador
+          </h1>
+        </div>
+        <span class="text-[11px] font-mono text-[#4f4639]">Salvamento automático ativo</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3">
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Nome do Personagem</label>
+          <input data-field="nome" type="text" placeholder="Ex: Rafael Costa" class="field-input w-full px-2.5 py-1.5 text-sm font-medium" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Jogador(a)</label>
+          <input data-field="jogador" type="text" placeholder="Seu nome" class="field-input w-full px-2.5 py-1.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Ocupação</label>
+          <input data-field="ocupacao" type="text" placeholder="Detetive / Perito" class="field-input w-full px-2.5 py-1.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Idade</label>
+          <input data-field="idade" type="number" min="15" max="100" placeholder="30" class="field-input w-full px-2.5 py-1.5 text-sm font-mono" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#6e2c23] mb-1">Experiência</label>
+          <select id="select-experiencia" data-field="experiencia" class="field-input w-full px-2.5 py-1.5 text-sm font-semibold">
+            <option value="novato">Novato (+10 PV)</option>
+            <option value="veterano">Veterano (+20 PV)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#6e2c23] mb-1">Função / Papel</label>
+          <select id="select-funcao" data-field="funcao" class="field-input w-full px-2.5 py-1.5 text-sm font-semibold">
+            <!-- Preenchido via JS -->
+          </select>
+        </div>
+      </div>
+
+      <p id="funcao-resumo" class="mt-2.5 text-xs bg-[#faf4e8]/90 border-l-4 border-[#6e2c23] px-3 py-1.5 rounded-r text-[#3f382e]"></p>
+    </header>
+
+    <!-- Atributos Principais -->
+    <section class="mb-5">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-[#2b2a27]">Atributos</h2>
+        <span class="text-[10px] text-[#4f4639]">Metade (½) e Quinto (⅕) automáticos</span>
+      </div>
+      <div id="attributes-grid" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2"></div>
+    </section>
+
+    <!-- Recursos Derivados (PV, SAN, PE, SORTE) -->
+    <section class="mb-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <!-- PV -->
+      <div class="bg-[#faf4e8]/90 border border-[#2b2a27]/25 rounded-lg p-3">
+        <div class="flex items-center justify-between gap-1 mb-1">
+          <span class="font-display text-xs font-bold uppercase text-[#6e2c23]">PV (Vida)</span>
+          <span id="pv-exp-tag" class="text-[10px] font-mono font-bold bg-[#efe3cb] text-[#6e2c23] px-1.5 py-0.5 rounded">+10 Novato</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 my-1.5">
+          <button type="button" data-adjust="pv" data-delta="-1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">-</button>
+          <div class="text-center font-mono">
+            <span id="pv-atual-val" class="text-xl font-bold text-[#2b2a27]">20</span>
+            <span class="text-sm text-[#5c5040]"> / </span>
+            <span id="pv-max-val" class="text-base font-bold text-[#6e2c23]">20</span>
+          </div>
+          <button type="button" data-adjust="pv" data-delta="1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">+</button>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-[#4f4639] pt-1 border-t border-[#2b2a27]/10">
+          <label class="flex items-center gap-1">
+            <span>Bônus manual:</span>
+            <input id="pv-bonus-input" data-field="pvBonus" type="number" class="field-input no-spin w-12 text-center font-mono text-xs py-0.5" value="0" />
+          </label>
+          <button type="button" data-restore="pv" class="no-print text-[10px] font-bold text-[#6e2c23] hover:underline">Cheio</button>
+        </div>
+      </div>
+
+      <!-- SAN -->
+      <div class="bg-[#faf4e8]/90 border border-[#2b2a27]/25 rounded-lg p-3 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-display text-xs font-bold uppercase text-[#2b2a27]">SAN (Sanidade)</span>
+            <span class="text-[10px] font-mono text-[#4f4639]">Inicial: <strong id="san-max-val">50</strong></span>
+          </div>
+          <div class="flex items-center justify-between gap-2 my-1.5">
+            <button type="button" data-adjust="san" data-delta="-1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">-</button>
+            <div class="text-center font-mono">
+              <span id="san-atual-val" class="text-xl font-bold text-[#2b2a27]">50</span>
+              <span class="text-sm text-[#5c5040]"> / </span>
+              <span id="san-max-ref" class="text-base font-bold text-[#4f4639]">50</span>
+            </div>
+            <button type="button" data-adjust="san" data-delta="1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-[#5c5040] pt-1 border-t border-[#2b2a27]/10">
+          <span>Base = POD</span>
+          <button type="button" data-restore="san" class="no-print font-bold text-[#6e2c23] hover:underline">Cheio</button>
+        </div>
+      </div>
+
+      <!-- PE -->
+      <div class="bg-[#faf4e8]/90 border border-[#2b2a27]/25 rounded-lg p-3 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-display text-xs font-bold uppercase text-[#2b2a27]">PE (Esforço)</span>
+            <span class="text-[10px] font-mono text-[#4f4639]">Máx: <strong id="pe-max-val">10</strong></span>
+          </div>
+          <div class="flex items-center justify-between gap-2 my-1.5">
+            <button type="button" data-adjust="pe" data-delta="-1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">-</button>
+            <div class="text-center font-mono">
+              <span id="pe-atual-val" class="text-xl font-bold text-[#2b2a27]">10</span>
+              <span class="text-sm text-[#5c5040]"> / </span>
+              <span id="pe-max-ref" class="text-base font-bold text-[#4f4639]">10</span>
+            </div>
+            <button type="button" data-adjust="pe" data-delta="1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-[#5c5040] pt-1 border-t border-[#2b2a27]/10">
+          <span>⌊(CON + INT) ÷ 10⌋</span>
+          <button type="button" data-restore="pe" class="no-print font-bold text-[#6e2c23] hover:underline">Cheio</button>
+        </div>
+      </div>
+
+      <!-- SORTE -->
+      <div class="bg-[#faf4e8]/90 border border-[#2b2a27]/25 rounded-lg p-3 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-display text-xs font-bold uppercase text-[#2b2a27]">Sorte</span>
+            <span class="text-[10px] font-mono text-[#4f4639]">Máx: <strong id="sorte-max-val">50</strong></span>
+          </div>
+          <div class="flex items-center justify-between gap-2 my-1.5">
+            <button type="button" data-adjust="sorte" data-delta="-1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">-</button>
+            <div class="text-center font-mono">
+              <span id="sorte-atual-val" class="text-xl font-bold text-[#2b2a27]">50</span>
+              <span class="text-sm text-[#5c5040]"> / </span>
+              <span id="sorte-max-ref" class="text-base font-bold text-[#4f4639]">50</span>
+            </div>
+            <button type="button" data-adjust="sorte" data-delta="1" class="no-print w-8 h-8 rounded bg-[#e9dcc2] hover:bg-[#d6c29a] font-bold text-base leading-none">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-[#5c5040] pt-1 border-t border-[#2b2a27]/10">
+          <span>Reserva própria</span>
+          <button type="button" data-restore="sorte" class="no-print font-bold text-[#6e2c23] hover:underline">Cheio</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Movimento, Dano de Bônus, Corpo e Esquiva -->
+    <section class="mb-5 bg-[#efe3cb]/85 border border-[#2b2a27]/30 rounded-lg p-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+        <div class="lg:col-span-5 grid grid-cols-3 gap-2 text-center">
+          <div class="bg-[#faf4e8] border border-[#2b2a27]/20 rounded p-2">
+            <span class="block text-[10px] font-display font-bold uppercase text-[#4f4639]">MOV</span>
+            <strong id="mov-val" class="font-mono text-lg text-[#2b2a27]">8</strong>
+          </div>
+          <div class="bg-[#faf4e8] border border-[#2b2a27]/20 rounded p-2">
+            <span class="block text-[10px] font-display font-bold uppercase text-[#4f4639]">DB</span>
+            <strong id="db-val" class="font-mono text-lg text-[#2b2a27]">0</strong>
+          </div>
+          <div class="bg-[#faf4e8] border border-[#2b2a27]/20 rounded p-2">
+            <span class="block text-[10px] font-display font-bold uppercase text-[#4f4639]">Corpo</span>
+            <strong id="corpo-val" class="font-mono text-lg text-[#2b2a27]">0</strong>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 lg:border-l border-[#2b2a27]/20 lg:pl-4">
+          <div>
+            <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[#6e2c23]">Esquiva</h3>
+            <p class="text-[10px] text-[#4f4639]">⌊DES ÷ 2⌋ + Bônus Função + Manual</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+            <div class="text-center">
+              <span class="block text-[9px] font-sans uppercase text-[#5c5040]">Base</span>
+              <input id="esq-base-input" type="number" readonly class="field-input w-12 text-center py-1 font-bold" value="25" />
+            </div>
+            <span class="font-bold">+</span>
+            <div class="text-center">
+              <span class="block text-[9px] font-sans uppercase text-[#5c5040]">Função</span>
+              <input id="esq-func-input" type="number" readonly class="field-input w-12 text-center py-1 font-bold" value="0" />
+            </div>
+            <span class="font-bold">+</span>
+            <div class="text-center">
+              <span class="block text-[9px] font-sans uppercase text-[#6e2c23] font-bold">Manual</span>
+              <input id="esq-manual-input" data-field="esquivaManual" type="number" class="field-input no-spin w-12 text-center py-1 font-bold border-[#6e2c23]/50" value="0" />
+            </div>
+            <span class="font-bold">=</span>
+            <div class="text-center bg-[#2b2a27] text-[#f4ebd9] rounded px-2.5 py-1">
+              <span class="block text-[9px] font-sans uppercase text-[#d6c29a]">Total (½ / ⅕)</span>
+              <strong id="esq-total-val" class="text-sm">25%</strong>
+              <span id="esq-frac-val" class="text-[10px] text-[#d6c29a] ml-1">(12 / 5)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apenas 3 Abas Simples -->
+    <nav class="no-print tabs-bar flex flex-nowrap overflow-x-auto gap-1.5 border-b border-[#2b2a27]/30 pb-2 mb-4">
+      <button type="button" data-tab="tab-pericias" class="tab-btn active px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md border border-[#2b2a27]/25 bg-[#e9dcc2]">
+        Perícias
+      </button>
+      <button type="button" data-tab="tab-combate" class="tab-btn px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md border border-[#2b2a27]/25 bg-[#e9dcc2]">
+        Combate
+      </button>
+      <button type="button" data-tab="tab-anotacoes" class="tab-btn px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md border border-[#2b2a27]/25 bg-[#e9dcc2]">
+        Anotações
+      </button>
+    </nav>
+
+    <!-- ABA 1: PERÍCIAS -->
+    <section id="tab-pericias" class="tab-panel">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="font-display text-sm sm:text-base font-bold uppercase text-[#2b2a27]">Perícias</h2>
+          <p class="text-[11px] text-[#4f4639]">Treinado • Base • Bônus da Função • Ponto Manual • Total (½ / ⅕)</p>
+        </div>
+        <input id="skill-filter" type="text" placeholder="Filtrar perícia..." class="no-print field-input px-3 py-1.5 text-xs sm:w-52" />
+      </div>
+      <div id="skills-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+    </section>
+
+    <!-- ABA 2: COMBATE -->
+    <section id="tab-combate" class="tab-panel hidden">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-display text-sm sm:text-base font-bold uppercase text-[#2b2a27]">Armas & Proteção</h2>
+        <button id="btn-add-weapon" type="button" class="no-print text-xs bg-[#2b2a27] text-[#f4ebd9] px-3 py-1.5 rounded-md font-semibold hover:bg-[#423d35] transition">
+          + Adicionar Arma
+        </button>
+      </div>
+
+      <div class="overflow-x-auto mb-4">
+        <table class="w-full text-xs border-collapse bg-[#faf4e8]/90 rounded-lg overflow-hidden">
+          <thead>
+            <tr class="bg-[#2b2a27] text-[#f4ebd9] font-display uppercase tracking-wider text-[10px]">
+              <th class="p-2 text-left">Arma</th>
+              <th class="p-2 text-center">Perícia %</th>
+              <th class="p-2 text-center">Reg / Dif / Ext</th>
+              <th class="p-2 text-center">Dano</th>
+              <th class="p-2 text-center">Alcance</th>
+              <th class="p-2 text-center">Munição</th>
+              <th class="no-print p-2"></th>
+            </tr>
+          </thead>
+          <tbody id="weapons-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-[#faf4e8]/90 border border-[#2b2a27]/25 rounded-lg p-3">
+        <h3 class="font-display text-xs font-bold uppercase text-[#6e2c23] mb-2">Proteção / Equipamento Tático</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] font-bold uppercase text-[#4f4639] mb-1">Colete / Proteção</label>
+            <input data-field="protecaoNome" type="text" placeholder="Ex: Colete Balístico Leve" class="field-input w-full px-2.5 py-1.5 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-[#4f4639] mb-1">Armadura</label>
+            <input data-field="armadura" type="number" class="field-input no-spin w-full px-2.5 py-1.5 text-xs font-mono text-center" value="0" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: ANOTAÇÕES -->
+    <section id="tab-anotacoes" class="tab-panel hidden">
+      <h2 class="font-display text-sm sm:text-base font-bold uppercase text-[#2b2a27] mb-3">Anotações & Equipamentos</h2>
+
+      <div class="mb-3">
+        <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Diário / Pistas / Caso</label>
+        <textarea data-field="anotacoesCaso" rows="5" placeholder="Registre pistas, depoimentos, locais e lembretes..." class="field-input w-full p-2.5 text-xs sm:text-sm leading-relaxed"></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Equipamentos & Itens</label>
+          <textarea data-field="equipamentos" rows="4" placeholder="Lanterna, algemas, kit de primeiros socorros, documentos..." class="field-input w-full p-2.5 text-xs leading-relaxed"></textarea>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Histórico & Contatos</label>
+          <textarea data-field="historico" rows="4" placeholder="Origem, aliados, contatos importantes ou traços pessoais..." class="field-input w-full p-2.5 text-xs leading-relaxed"></textarea>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4f4639] mb-1">Recursos / Dinheiro</label>
+        <input data-field="recursos" type="text" placeholder="Ex: R$ 1.200 em espécie" class="field-input w-full px-2.5 py-1.5 text-xs font-mono" />
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'ficha_investigador_simples_v1';
+
+    // Funções simples com treino base em Pistola e foco por papel
+    const FUNCOES = [
+      {
+        id: 'combatente',
+        nome: 'Combatente',
+        resumo: 'Treino base em Pistola + foco em Lutar, Pistolas e Esquivar.',
+        bonus: { pistolas: 25, lutar: 30, esquivar: 25, encontrar: 15, primeiros_socorros: 15 }
+      },
+      {
+        id: 'investigador',
+        nome: 'Investigador',
+        resumo: 'Treino base em Pistola + foco em Rifles/Longo Alcance, Encontrar, Psicologia e investigação.',
+        bonus: { pistolas: 10, rifles: 25, encontrar: 30, psicologia: 25, furtividade: 20, usar_biblioteca: 20, escutar: 15 }
+      },
+      {
+        id: 'medico',
+        nome: 'Médico',
+        resumo: 'Treino base em Pistola + foco em Medicina e Primeiros Socorros.',
+        bonus: { pistolas: 10, medicina: 35, primeiros_socorros: 35, psicologia: 20, encontrar: 15 }
+      },
+      {
+        id: 'tecnico',
+        nome: 'Técnico',
+        resumo: 'Treino base em Pistola + foco em Consertos Elétricos, Consertos Mecânicos e Dirigir Auto.',
+        bonus: { pistolas: 10, consertos_eletricos: 30, consertos_mecanicos: 30, dirigir_auto: 25, encontrar: 15 }
+      }
+    ];
+
+    // Lista reduzida e direta de perícias
+    const PERICIAS = [
+      { id: 'pistolas', nome: 'Pistolas', base: 20 },
+      { id: 'rifles', nome: 'Rifles', base: 25 },
+      { id: 'lutar', nome: 'Lutar', base: 25 },
+      { id: 'esquivar', nome: 'Esquivar', base: 0, meiaDes: true },
+      { id: 'encontrar', nome: 'Encontrar', base: 25 },
+      { id: 'escutar', nome: 'Escutar', base: 20 },
+      { id: 'furtividade', nome: 'Furtividade', base: 20 },
+      { id: 'psicologia', nome: 'Psicologia', base: 10 },
+      { id: 'persuasao', nome: 'Persuasão', base: 10 },
+      { id: 'labia', nome: 'Lábia', base: 5 },
+      { id: 'medicina', nome: 'Medicina', base: 1 },
+      { id: 'primeiros_socorros', nome: 'Primeiros Socorros', base: 30 },
+      { id: 'consertos_eletricos', nome: 'Consertos Elétricos', base: 10 },
+      { id: 'consertos_mecanicos', nome: 'Consertos Mecânicos', base: 5 },
+      { id: 'dirigir_auto', nome: 'Dirigir Auto', base: 20 },
+      { id: 'usar_biblioteca', nome: 'Usar Biblioteca', base: 20 },
+      { id: 'sobrevivencia', nome: 'Sobrevivência', base: 10 },
+      { id: 'lingua_natural', nome: 'Língua Natural', base: 0, usaEdu: true }
+    ];
+
+    const ATRIBUTOS = ['FOR', 'CON', 'TAM', 'DES', 'APA', 'INT', 'POD', 'EDU', 'SORTE'];
+
+    function estadoPadrao() {
+      const pericias = {};
+      PERICIAS.forEach(p => {
+        pericias[p.id] = { treinado: false, manual: 0 };
+      });
+      return {
+        campos: {
+          nome: '',
+          jogador: '',
+          ocupacao: '',
+          idade: '',
+          experiencia: 'novato',
+          funcao: 'investigador',
+          pvBonus: 0,
+          esquivaManual: 0,
+          protecaoNome: '',
+          armadura: 0,
+          anotacoesCaso: '',
+          equipamentos: '',
+          historico: '',
+          recursos: ''
+        },
+        atributos: {
+          FOR: 50,
+          CON: 50,
+          TAM: 50,
+          DES: 50,
+          APA: 50,
+          INT: 50,
+          POD: 50,
+          EDU: 50,
+          SORTE: 50
+        },
+        // Gasto separado do máximo para o atual acompanhar o máximo automaticamente
+        gasto: {
+          pv: 0,
+          san: 0,
+          pe: 0,
+          sorte: 0
+        },
+        pericias,
+        armas: [
+          { nome: 'Briga / Desarmado', pericia: 25, dano: '1D3 + DB', alcance: 'Corpo a corpo', municao: '-' },
+          { nome: 'Pistola 9mm', pericia: 20, dano: '1D10', alcance: '15 m', municao: '15' }
+        ]
+      };
+    }
+
+    let estado = carregarEstado();
+
+    function carregarEstado() {
+      try {
+        const bruto = localStorage.getItem(STORAGE_KEY);
+        if (!bruto) return estadoPadrao();
+        const salvo = JSON.parse(bruto);
+        const base = estadoPadrao();
+        return {
+          ...base,
+          ...salvo,
+          campos: { ...base.campos, ...(salvo.campos || {}) },
+          atributos: { ...base.atributos, ...(salvo.atributos || {}) },
+          gasto: { ...base.gasto, ...(salvo.gasto || {}) },
+          pericias: { ...base.pericias, ...(salvo.pericias || {}) },
+          armas: Array.isArray(salvo.armas) ? salvo.armas : base.armas
+        };
+      } catch (err) {
+        return estadoPadrao();
+      }
+    }
+
+    function salvarEstado() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+      } catch (err) {
+        console.warn('Erro ao salvar no localStorage:', err);
+      }
+    }
+
+    function mostrarMensagem(texto) {
+      const toast = document.getElementById('status-toast');
+      toast.textContent = texto;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function confirmarLimpeza(aoConfirmar) {
+      const dialog = document.getElementById('confirm-dialog');
+      dialog.classList.remove('hidden');
+      dialog.classList.add('flex');
+      const fechar = () => {
+        dialog.classList.add('hidden');
+        dialog.classList.remove('flex');
+      };
+      document.getElementById('confirm-ok-btn').onclick = () => {
+        fechar();
+        aoConfirmar();
+      };
+      document.getElementById('confirm-cancel-btn').onclick = fechar;
+    }
+
+    function funcaoAtual() {
+      return FUNCOES.find(f => f.id === estado.campos.funcao) || FUNCOES[0];
+    }
+
+    function calcularMaximos() {
+      const { CON = 0, TAM = 0, INT = 0, POD = 0, SORTE = 0 } = estado.atributos;
+      const bonusExp = estado.campos.experiencia === 'veterano' ? 20 : 10;
+      const bonusManualPv = Number(estado.campos.pvBonus) || 0;
+      return {
+        pv: Math.max(1, Math.floor((CON + TAM) / 10) + bonusExp + bonusManualPv),
+        san: Math.max(0, POD),
+        pe: Math.max(0, Math.floor((CON + INT) / 10)),
+        sorte: Math.max(0, SORTE),
+        bonusExp
+      };
+    }
+
+    // Motor único de recálculo automático em tempo real
+    function recalcularTudo(atualizarPericias = true) {
+      const { FOR = 0, CON = 0, TAM = 0, DES = 0, POD = 0, SORTE = 0 } = estado.atributos;
+      const funcao = funcaoAtual();
+      const max = calcularMaximos();
+
+      // Mantém gasto dentro dos limites [0, max]
+      ['pv', 'san', 'pe', 'sorte'].forEach(chave => {
+        const atualGasto = Number(estado.gasto[chave]) || 0;
+        estado.gasto[chave] = Math.max(0, Math.min(max[chave], atualGasto));
+      });
+
+      // Metades e quintos dos atributos
+      ATRIBUTOS.forEach(attr => {
+        const valor = Number(estado.atributos[attr]) || 0;
+        const metadeEl = document.getElementById(`half-${attr}`);
+        const quintoEl = document.getElementById(`fifth-${attr}`);
+        if (metadeEl) metadeEl.textContent = Math.floor(valor / 2);
+        if (quintoEl) quintoEl.textContent = Math.floor(valor / 5);
+      });
+
+      // Resumo da função e etiqueta de experiência
+      document.getElementById('funcao-resumo').textContent = funcao.resumo;
+      document.getElementById('pv-exp-tag').textContent =
+        estado.campos.experiencia === 'veterano' ? '+20 Veterano' : '+10 Novato';
+
+      // PV, SAN, PE e SORTE (atual e máximo)
+      const pvAtual = max.pv - estado.gasto.pv;
+      const sanAtual = max.san - estado.gasto.san;
+      const peAtual = max.pe - estado.gasto.pe;
+      const sorteAtual = max.sorte - estado.gasto.sorte;
+
+      document.getElementById('pv-atual-val').textContent = pvAtual;
+      document.getElementById('pv-max-val').textContent = max.pv;
+
+      document.getElementById('san-atual-val').textContent = sanAtual;
+      document.getElementById('san-max-val').textContent = max.san;
+      document.getElementById('san-max-ref').textContent = max.san;
+
+      document.getElementById('pe-atual-val').textContent = peAtual;
+      document.getElementById('pe-max-val').textContent = max.pe;
+      document.getElementById('pe-max-ref').textContent = max.pe;
+
+      document.getElementById('sorte-atual-val').textContent = sorteAtual;
+      document.getElementById('sorte-max-val').textContent = max.sorte;
+      document.getElementById('sorte-max-ref').textContent = max.sorte;
+
+      // MOV
+      let mov = 8;
+      if (FOR < TAM && DES < TAM) mov = 7;
+      else if (FOR > TAM && DES > TAM) mov = 9;
+      document.getElementById('mov-val').textContent = mov;
+
+      // DB e Corpo baseados em FOR + TAM
+      const somaFT = FOR + TAM;
+      let db = '0';
+      let corpo = '0';
+      if (somaFT >= 129 && somaFT <= 168) {
+        db = '+1D4';
+        corpo = '+1';
+      } else if (somaFT >= 169) {
+        db = '+1D6';
+        corpo = '+2';
+      }
+      document.getElementById('db-val').textContent = db;
+      document.getElementById('corpo-val').textContent = corpo;
+
+      // Esquiva isolada (não apaga bônus da função nem manual)
+      const esqBase = Math.floor(DES / 2);
+      const esqFunc = (funcao.bonus && funcao.bonus.esquivar) ? funcao.bonus.esquivar : 0;
+      const esqManual = Number(estado.campos.esquivaManual) || 0;
+      const esqTotal = esqBase + esqFunc + esqManual;
+
+      document.getElementById('esq-base-input').value = esqBase;
+      document.getElementById('esq-func-input').value = esqFunc;
+      document.getElementById('esq-total-val').textContent = `${esqTotal}%`;
+      document.getElementById('esq-frac-val').textContent = `(${Math.floor(esqTotal / 2)} / ${Math.floor(esqTotal / 5)})`;
+
+      if (atualizarPericias) {
+        renderizarPericias(document.getElementById('skill-filter').value || '');
+      }
+    }
+
+    function renderizarFuncoes() {
+      const select = document.getElementById('select-funcao');
+      select.innerHTML = FUNCOES.map(f => `<option value="${f.id}">${f.nome}</option>`).join('');
+      select.value = estado.campos.funcao;
+    }
+
+    function renderizarAtributos() {
+      const grid = document.getElementById('attributes-grid');
+      grid.innerHTML = ATRIBUTOS.map(attr => {
+        const valor = Number(estado.atributos[attr]) || 0;
+        return `
+          <div class="bg-[#faf4e8]/95 border border-[#2b2a27]/25 rounded-lg p-2 text-center">
+            <label class="block font-display text-[11px] font-bold tracking-wider text-[#2b2a27] mb-1">${attr}</label>
+            <input type="number" data-attr="${attr}" value="${valor}" min="0" max="200"
+              class="field-input no-spin w-full text-center font-mono text-lg font-bold py-0.5 mb-1" />
+            <div class="flex justify-center gap-2 text-[10px] font-mono text-[#5c5040]">
+              <span>½: <strong id="half-${attr}">${Math.floor(valor / 2)}</strong></span>
+              <span>⅕: <strong id="fifth-${attr}">${Math.floor(valor / 5)}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('input[data-attr]').forEach(input => {
+        input.addEventListener('input', e => {
+          const attr = e.target.dataset.attr;
+          estado.atributos[attr] = Number(e.target.value) || 0;
+          recalcularTudo();
+          salvarEstado();
+        });
+      });
+    }
+
+    function renderizarPericias(filtro = '') {
+      const container = document.getElementById('skills-list');
+      const funcao = funcaoAtual();
+      const termo = filtro.trim().toLowerCase();
+
+      const itens = PERICIAS.filter(p => !termo || p.nome.toLowerCase().includes(termo));
+
+      container.innerHTML = itens.map(p => {
+        const dados = estado.pericias[p.id] || { treinado: false, manual: 0 };
+        const base = p.meiaDes
+          ? Math.floor((Number(estado.atributos.DES) || 0) / 2)
+          : p.usaEdu
+            ? (Number(estado.atributos.EDU) || 0)
+            : p.base;
+        const bonusFuncao = (funcao.bonus && funcao.bonus[p.id]) ? funcao.bonus[p.id] : 0;
+        const manual = p.id === 'esquivar' ? (Number(estado.campos.esquivaManual) || 0) : (Number(dados.manual) || 0);
+        const total = base + bonusFuncao + manual;
+        const marcado = Boolean(dados.treinado) || bonusFuncao > 0;
+
+        return `
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-[#2b2a27]/20 bg-[#faf4e8]/85 text-xs">
+            <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
+              <input type="checkbox" data-skill-check="${p.id}" ${marcado ? 'checked' : ''} class="accent-[#6e2c23] shrink-0" />
+              <span class="truncate font-medium text-[#2b2a27]">${p.nome}</span>
+            </label>
+            <div class="flex items-center gap-1 font-mono text-[11px] shrink-0">
+              <span class="text-[#5c5040] w-6 text-right" title="Base">${base}</span>
+              ${bonusFuncao > 0
+                ? `<span class="text-[#6e2c23] font-bold w-7 text-center" title="Bônus da Função">+${bonusFuncao}</span>`
+                : `<span class="text-[#cbbda4] w-7 text-center" title="Sem bônus de função">0</span>`}
+              <input type="number" data-skill-manual="${p.id}" value="${manual}" title="Ponto manual"
+                class="field-input no-spin w-10 text-center py-0.5 text-[11px]" />
+              <span class="w-8 text-center font-bold bg-[#2b2a27] text-[#f4ebd9] rounded px-1 py-0.5" title="Total">${total}%</span>
+              <span class="text-[10px] text-[#5c5040] w-11 text-right">${Math.floor(total / 2)}/${Math.floor(total / 5)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('input[data-skill-check]').forEach(cb => {
+        cb.addEventListener('change', e => {
+          const id = e.target.dataset.skillCheck;
+          if (!estado.pericias[id]) estado.pericias[id] = { treinado: false, manual: 0 };
+          estado.pericias[id].treinado = e.target.checked;
+          salvarEstado();
+        });
+      });
+
+      container.querySelectorAll('input[data-skill-manual]').forEach(inp => {
+        inp.addEventListener('input', e => {
+          const id = e.target.dataset.skillManual;
+          const val = Number(e.target.value) || 0;
+          if (id === 'esquivar') {
+            estado.campos.esquivaManual = val;
+            document.getElementById('esq-manual-input').value = val;
+          } else {
+            if (!estado.pericias[id]) estado.pericias[id] = { treinado: false, manual: 0 };
+            estado.pericias[id].manual = val;
+          }
+          recalcularTudo(false);
+          salvarEstado();
+        });
+      });
+    }
+
+    function renderizarArmas() {
+      const tbody = document.getElementById('weapons-tbody');
+      tbody.innerHTML = estado.armas.map((arma, idx) => {
+        const per = Number(arma.pericia) || 0;
+        return `
+          <tr class="border-b border-[#2b2a27]/15">
+            <td class="p-1.5">
+              <input data-arma-idx="${idx}" data-arma-campo="nome" type="text" value="${arma.nome}" class="field-input w-full px-2 py-1 text-xs font-medium" />
+            </td>
+            <td class="p-1.5 w-16">
+              <input data-arma-idx="${idx}" data-arma-campo="pericia" type="number" value="${per}" class="field-input no-spin w-full text-center font-mono py-1 text-xs" />
+            </td>
+            <td class="p-1.5 text-center font-mono text-[11px] whitespace-nowrap">
+              ${per}% / ${Math.floor(per / 2)}% / ${Math.floor(per / 5)}%
+            </td>
+            <td class="p-1.5 w-24">
+              <input data-arma-idx="${idx}" data-arma-campo="dano" type="text" value="${arma.dano}" class="field-input w-full text-center font-mono py-1 text-xs" />
+            </td>
+            <td class="p-1.5 w-24">
+              <input data-arma-idx="${idx}" data-arma-campo="alcance" type="text" value="${arma.alcance}" class="field-input w-full text-center py-1 text-xs" />
+            </td>
+            <td class="p-1.5 w-16">
+              <input data-arma-idx="${idx}" data-arma-campo="municao" type="text" value="${arma.municao}" class="field-input w-full text-center font-mono py-1 text-xs" />
+            </td>
+            <td class="no-print p-1.5 text-center">
+              <button type="button" data-arma-remover="${idx}" class="text-[#6e2c23] hover:bg-[#6e2c23] hover:text-white rounded px-1.5 py-0.5 text-xs font-bold">×</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('input[data-arma-idx]').forEach(inp => {
+        inp.addEventListener('input', e => {
+          const idx = Number(e.target.dataset.armaIdx);
+          const campo = e.target.dataset.armaCampo;
+          estado.armas[idx][campo] = campo === 'pericia' ? (Number(e.target.value) || 0) : e.target.value;
+          if (campo === 'pericia') renderizarArmas();
+          salvarEstado();
+        });
+      });
+
+      tbody.querySelectorAll('button[data-arma-remover]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const idx = Number(e.target.dataset.armaRemover);
+          estado.armas.splice(idx, 1);
+          renderizarArmas();
+          salvarEstado();
+        });
+      });
+    }
+
+    function conectarCampos() {
+      document.querySelectorAll('[data-field]').forEach(el => {
+        const chave = el.dataset.field;
+        el.value = estado.campos[chave] ?? '';
+        el.addEventListener('input', () => {
+          estado.campos[chave] = el.type === 'number' ? (Number(el.value) || 0) : el.value;
+          if (['experiencia', 'funcao', 'pvBonus', 'esquivaManual'].includes(chave)) {
+            recalcularTudo();
+          }
+          salvarEstado();
+        });
+      });
+
+      // Botões - e + de PV, SAN, PE e SORTE
+      document.querySelectorAll('[data-adjust]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const recurso = btn.dataset.adjust;
+          const delta = Number(btn.dataset.delta);
+          const max = calcularMaximos()[recurso];
+          // delta +1 reduz o gasto (aumenta atual); delta -1 aumenta o gasto (diminui atual)
+          estado.gasto[recurso] = Math.max(0, Math.min(max, (Number(estado.gasto[recurso]) || 0) - delta));
+          recalcularTudo(false);
+          salvarEstado();
+        });
+      });
+
+      // Botões para restaurar o recurso ao máximo
+      document.querySelectorAll('[data-restore]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const recurso = btn.dataset.restore;
+          estado.gasto[recurso] = 0;
+          recalcularTudo(false);
+          salvarEstado();
+          mostrarMensagem(`${recurso.toUpperCase()} restaurado ao máximo.`);
+        });
+      });
+    }
+
+    // Troca entre as 3 abas
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('skill-filter').addEventListener('input', e => {
+      renderizarPericias(e.target.value);
+    });
+
+    document.getElementById('btn-add-weapon').addEventListener('click', () => {
+      estado.armas.push({ nome: 'Nova Arma', pericia: 20, dano: '1D6', alcance: '10 m', municao: '10' });
+      renderizarArmas();
+      salvarEstado();
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(estado, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const slug = (estado.campos.nome || 'investigador').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      link.href = url;
+      link.download = `ficha_${slug}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      mostrarMensagem('Ficha exportada em JSON.');
+    });
+
+    document.getElementById('json-import-input').addEventListener('change', e => {
+      const arquivo = e.target.files[0];
+      if (!arquivo) return;
+      const leitor = new FileReader();
+      leitor.onload = ev => {
+        try {
+          const importado = JSON.parse(ev.target.result);
+          const base = estadoPadrao();
+          estado = {
+            ...base,
+            ...importado,
+            campos: { ...base.campos, ...(importado.campos || {}) },
+            atributos: { ...base.atributos, ...(importado.atributos || {}) },
+            gasto: { ...base.gasto, ...(importado.gasto || {}) },
+            pericias: { ...base.pericias, ...(importado.pericias || {}) },
+            armas: Array.isArray(importado.armas) ? importado.armas : base.armas
+          };
+          salvarEstado();
+          iniciarFicha();
+          mostrarMensagem('Ficha importada com sucesso.');
+        } catch (err) {
+          mostrarMensagem('Arquivo JSON inválido.');
+        }
+      };
+      leitor.readAsText(arquivo);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      confirmarLimpeza(() => {
+        estado = estadoPadrao();
+        salvarEstado();
+        iniciarFicha();
+        mostrarMensagem('Ficha limpa.');
+      });
+    });
+
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+    function iniciarFicha() {
+      renderizarFuncoes();
+      conectarCampos();
+      renderizarAtributos();
+      renderizarArmas();
+      recalcularTudo();
+    }
+
+    window.addEventListener('DOMContentLoaded', iniciarFicha);
+  </script>
+</body>
+</html>
